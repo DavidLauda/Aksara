@@ -58,7 +58,7 @@ test('development fixtures, test entry points and model weights are excluded fro
   async function visit(path) {
     for (const file of await readdir(path, { withFileTypes: true })) {
       const target = `${path}/${file.name}`;
-      assert.doesNotMatch(file.name, /cache-probe|comic-|\.onnx$|(?:^|-)test(?:s|-)|fixture/i, target);
+      assert.doesNotMatch(file.name, /cache-probe|model-chunk-pin-probe|comic-|\.onnx$|(?:^|-)test(?:s|-)|fixture/i, target);
       if (file.isDirectory()) await visit(target);
     }
   }

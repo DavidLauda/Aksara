@@ -1,7 +1,8 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import type { Progress } from './protocol';
 
-type ModelFile = { path: string; bytes: number; sha256: string };
+type ModelFile = { path: string; bytes: number; sha256: string; verification?: { chunkBytes: number; sha256: string[] } };
+export const NATIVE_VERIFY_MAX_BYTES = 32 * 1024 * 1024;
 export type ModelManifest = { modelId: string; revision: string; dtype: string; files: ModelFile[] };
 export type ModelStatus = {
   ready: boolean; cachedBytes: number; totalBytes: number; missingBytes: number;
@@ -14,6 +15,8 @@ type CacheDependencies = {
   partSize?: number;
   largeFileThreshold?: number;
   requestTimeoutMs?: number;
+  /** Native hashing is bounded to a small file or pinned block. Null tests the streaming fallback. */
+  digest?: ((bytes: Uint8Array<ArrayBuffer>) => Promise<ArrayBuffer>) | null;
 };
 const noProgress = (_event: Progress) => {};
 function cancelled(signal?: AbortSignal) {
@@ -24,6 +27,13 @@ function isQuota(error: unknown) { return error instanceof Error && error.name =
 
 /** The caller owns consent and the one-job lock. Only prepareModel may use the network. */
 export function createModelCache(model: ModelManifest, dependencies: CacheDependencies = {}) {
+  for (const file of model.files) if (file.verification) {
+    const { chunkBytes, sha256: hashes } = file.verification;
+    if (!Number.isSafeInteger(file.bytes) || file.bytes < 1 || !Number.isSafeInteger(chunkBytes) || chunkBytes < 1 || chunkBytes > NATIVE_VERIFY_MAX_BYTES
+      || !Array.isArray(hashes) || hashes.length !== Math.ceil(file.bytes / chunkBytes) || !hashes.every(hash => /^[a-f0-9]{64}$/.test(hash))) {
+      throw new Error('INVALID_MODEL_MANIFEST: Invalid pinned verification blocks.');
+    }
+  }
   const prefix = `https://huggingface.co/${model.modelId}/resolve/${model.revision}/`;
   const cacheName = `aksara-nllb-${model.revision}-${model.dtype}`;
   const totalBytes = model.files.reduce((sum, file) => sum + file.bytes, 0);
@@ -33,6 +43,8 @@ export function createModelCache(model: ModelManifest, dependencies: CacheDepend
   const storage = dependencies.storage ?? (() => caches);
   const remoteFetch = dependencies.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
   const estimate = dependencies.estimate ?? (() => navigator.storage.estimate());
+  const nativeDigest = dependencies.digest === null ? undefined : dependencies.digest
+    ?? (globalThis.crypto?.subtle ? (bytes: Uint8Array<ArrayBuffer>) => crypto.subtle.digest('SHA-256', bytes) : undefined);
   const urlFor = (path: string) => prefix + path;
   const partKeysFor = (file: ModelFile) => Array.from({ length: Math.ceil(file.bytes / partSize) }, (_, index) => `${urlFor(file.path)}?aksara-part=${index * partSize}`);
   const expectedPartSize = (file: ModelFile, index: number) => Math.min(partSize, file.bytes - index * partSize);
@@ -114,9 +126,24 @@ export function createModelCache(model: ModelManifest, dependencies: CacheDepend
     const source = response ?? await cachedResponse(cache, file, signal);
     if (!source.body) throw new Error('MODEL_NOT_READY: A cached model file has no bytes.');
     const reader = source.body.getReader();
-    const hash = sha256.create();
+    // Digests come from the packaged manifest, never cached headers. Every byte
+    // is still checked on every cold load. Old manifests retain full streaming
+    // SHA-256; large files are never materialized as one native digest buffer.
+    const useNative = !!nativeDigest && (file.bytes <= NATIVE_VERIFY_MAX_BYTES || !!file.verification);
+    const buffer = useNative ? new Uint8Array(file.verification?.chunkBytes ?? file.bytes) : undefined;
+    const expected = file.verification?.sha256 ?? [file.sha256];
+    const hash = useNative ? undefined : sha256.create();
     let received = 0;
     let lastProgress = 0;
+    let filled = 0, blockIndex = 0;
+    const checkBlock = async () => {
+      cancelled(signal);
+      const digest = new Uint8Array(await nativeDigest!(buffer!.subarray(0, filled)));
+      cancelled(signal);
+      const actual = Array.from(digest, value => value.toString(16).padStart(2, '0')).join('');
+      if (actual !== expected[blockIndex]) throw new Error(`MODEL_INTEGRITY_FAILED: ${file.path} did not match its pinned checksum. Retry the download to replace this file.`);
+      blockIndex++; filled = 0;
+    };
     try {
       for (;;) {
         cancelled(signal);
@@ -124,15 +151,22 @@ export function createModelCache(model: ModelManifest, dependencies: CacheDepend
         if (done) break;
         received += value.length;
         if (received > file.bytes) throw new Error('MODEL_INTEGRITY_FAILED: A cached file exceeds its pinned size.');
-        hash.update(value);
+        if (buffer) {
+          for (let offset = 0; offset < value.length;) {
+            const count = Math.min(buffer.length - filled, value.length - offset);
+            buffer.set(value.subarray(offset, offset + count), filled); filled += count; offset += count;
+            if (filled === buffer.length) await checkBlock();
+          }
+        } else hash!.update(value);
         if (performance.now() - lastProgress > 250) {
           progress({ stage: 'model_verify', fraction: (finishedBytes + received) / totalBytes, file: file.path, loadedBytes: finishedBytes + received, totalBytes });
           lastProgress = performance.now();
         }
       }
       cancelled(signal);
-      const digest = Array.from(hash.digest(), value => value.toString(16).padStart(2, '0')).join('');
-      if (received !== file.bytes || digest !== file.sha256) throw new Error(`MODEL_INTEGRITY_FAILED: ${file.path} did not match its pinned checksum. Retry the download to replace this file.`);
+      if (buffer && (filled || file.bytes === 0)) await checkBlock();
+      const matches = buffer ? blockIndex === expected.length : Array.from(hash!.digest(), value => value.toString(16).padStart(2, '0')).join('') === file.sha256;
+      if (received !== file.bytes || !matches) throw new Error(`MODEL_INTEGRITY_FAILED: ${file.path} did not match its pinned checksum. Retry the download to replace this file.`);
     } catch (error) {
       await reader.cancel().catch(() => {});
       if (message(error).startsWith('MODEL_INTEGRITY_FAILED')) await removeFile(cache, file);

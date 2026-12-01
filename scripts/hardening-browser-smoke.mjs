@@ -18,6 +18,8 @@ const fixtureFiles = [
   { path: 'onnx/model.onnx', data: Buffer.from(Array.from({ length: 48 }, (_, index) => index)) },
 ];
 const fixture = { modelId: 'aksara/cache-fixture', revision: 'test-only-pinned-revision', dtype: 'test', files: fixtureFiles.map(file => ({ path: file.path, bytes: file.data.length, sha256: createHash('sha256').update(file.data).digest('hex') })) };
+// Exercise the production native block path with small bytes in real CacheStorage.
+fixture.files[1].verification = { chunkBytes: 8, sha256: Array.from({ length: fixtureFiles[1].data.length / 8 }, (_, index) => createHash('sha256').update(fixtureFiles[1].data.subarray(index * 8, index * 8 + 8)).digest('hex')) };
 
 async function until(predicate, description, timeout = 25_000) {
   const started = Date.now();

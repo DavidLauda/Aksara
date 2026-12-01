@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-01T15:07:00.958Z",
+  "browser": "156.0.8078.4",
+  "modelId": "Xenova/nllb-200-distilled-600M",
+  "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+  "dtype": "q8",
+  "note": "Chunk digests and the already-pinned full-file SHA-256 were computed from the same bounded stream. Cache-supplied hashes were not used as trusted references. No model bytes exported or downloaded.",
+  "maxBufferBytes": 16777216,
+  "externalRequests": [],
+  "elapsedMs": 38014,
+  "files": [
+    {
+      "path": "onnx/encoder_model_quantized.onnx",
+      "bytes": 419120483,
+      "fullSha256": "5cde664eacba07a62f198857ec6c06e09572b1ebb77c8137f1fa99ac604a3a28",
+      "verification": {
+        "chunkBytes": 16777216,
+        "sha256": [
+          "bbd140217efe9afc8bd99996fc599721eb10c687067b157da05dfa165a409655",
+          "5d670a67ed304bfc9bce5bf297000169100d74b846263d99bd918c3885c32fda",
+          "7d86d0df196ea06ac7c06475415e58b0f47240e29673ae33ab65bbf954f9a795",
+          "3328616e68e4513d09541895b8faf9843f6fad5d3cacb53480b7021bf9c14fd3",
+          "0387ebae2c19f069ab475102ab3ec4c15164b07fd65fa27c636855a5cda3c4a9",
+          "148078a96dc543f13774f3e7040e8fe157567a9078ffaf9e454bb8815d7db918",
+          "1a25408dd0e39bcd1b267ca12af5028f6177df0e48b4bf09a24f82cb0608e44f",
+          "b17e68c5f96b6961c2a9b8b267f8743d2e47f2b842f31d705234ea0779388e35",
+          "ca468abce92f815d3a7fc3b4115f024cb466b50e021270b83f6f4855f729cd33",
+          "ccbe878bdb9b7a89af918a474c1a6dfd8cec301e12d26c317e37265a41f72ef1",
+          "4dd959c2ca43858e953c3b42aff7522c112d20deb3fc69692fa45b01747d149d",
+          "5edf73af3e87d27149d521202ca63ab469cf286018c4355548bbef1a13abf445",
+          "6661a8cf634a00a47896b34ee44ca1ba950c28714cde15093a58379a8ba67f05",
+          "d123ac7d6ad2f6238fd08a2df104b99ad392d52a642f909dcc8af81a7f4c75cc",
+          "f39d8b975c15cfa2d5fce7e62d0962b2845784b18e03bb2ac2e29a36e2eb516d",
+          "6123735dc5f4b4955794fc898b4cae5b87632b7c0cbce4d322e207764b223d91",
+          "99bee935e846c0455ec5e9358a92446d3fc0d458f64550732c236b040138b573",
+          "07a495b5fce3f466f24e795443773453fcc047e93dfa41e16feeae9c51b045da",
+          "c8e41733e864b5103111b4fecf3e454b519f6b05e104dae7501aec8319d2dc92",
+          "df1c19be74aba46957480afb6ecb9de8b2b94dd58549ed90825163cc3737d7d3",
+          "7a05ccc6c021be5937c626f395b418341506a7c8723997f61d686c9b108be839",
+          "2a0b77d7bb9526e6a9bcc4ad12367204f8b0925c5f2a7d3da0c37ead56a52442",
+          "7d0d2998bfa6070b7b2e0588494e09d02b0fa9ea55ec6bf066e39e7c1606a091",
+          "e1510190a9bbb336dbf0126f4725e1fd578b63438be7b582a25921f31465eb00",
+          "049b90cde011a37601429a401af9bc8fd5f08d734b69f7968f904739a32edb2a"
+        ]
+      }
+    },
+    {
+      "path": "onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 475505771,
+      "fullSha256": "dd66608c2a4194e78f95548fa0e64f24302303698c5b09fa8e1f9e16ec00676b",
+      "verification": {
+        "chunkBytes": 16777216,
+        "sha256": [
+          "d0ad4d4e44870dcdc0ed5685d9f22bd3b8e85a9467aceb8d854d35c681b3a673",
+          "9d11b4c89d0104fb81a5c931adb320f3b3600922e5bc676cc77c4d81410f7ff5",
+          "0fb888c051b23e0800076234539e22e3fd885502c80a86e4ed6bcbab760fc91f",
+          "eb6440541b8a4bbee4b100181a9a202c2bcefe3645b8c4ec3f4a48f0d9fc5417",
+          "6aa27bc3f9af6579933cd10e902441b1746e3b65fa821ef7793916b21db0de33",
+          "43cf380a930fcbbc90809bd868669f6ee8fc7a608669ba6d1accf2876dfe10bd",
+          "fa4e9b00c3b18d1ac88bd57a2d0bb7f502978b4a00f19bfe0ff5e01cbbc04e45",
+          "27f594c1816913d124ce1b0f78aa06309fdcc3bf1980eecbca69a48e1236fbc1",
+          "221ca5a2bbac181d105767af54ee6ee86f84c298fe88706b8b26d8e3653dc030",
+          "62d734fd3c160bf08306d5692a1d075f012a23de1dd799fe22d7e63c025b4a89",
+          "8a2fae73c8db230b62ae25564aeafbc6098dc2724f7fa7329133b37feed36519",
+          "c1da0c7491b1637a45cefbbf2ad836fc0d68b66398a0aab4e78c2c426f78530f",
+          "f028d853c4dc97292bdee7fa9fcb1cdff86a347de8a05bd70731691ddfd63b0a",
+          "e2e1833e4a9cef62d051cdf6c0ddf79955b350415a36e9305825fbe6f929ea3a",
+          "fd5e520c218755f60cdb3ec5b92b6025da483d98a06984f87a37cce6ab8bc76a",
+          "dc61569e84392cea43e80710046769b18b18f19c16899073651c08031ab995a4",
+          "e679fdea198521996f5304a23032a988b9c9172370aa6c6c1405ed6f3e1b3581",
+          "ef873275595fb89434bc132feede91ece3e62aa689414b1ed85f4b998a4e040a",
+          "1dc37e42abf27f819fdfa264847a2bc6eeecdf10fbcca7f6da0b49131d7550fe",
+          "419a25d2602bcd1545e635b152557980b1a0ed0095721257f1bb46066da38651",
+          "00fef195dd7e168ec58d0a96d31a517ea2fd0c5eae6dd3dc28e46f746a99c52b",
+          "4823a9be3429beb0693a6ce1c1d35dc603ba9dd7284d146bdc2c047a63b559e7",
+          "7db6c1b81338b56cae1ea715c7b727c3868f5e53536d7dc97fce9595594ec815",
+          "8e058e416ae0770f31ec41fbe732b70d967ede7124b2858e0f97234ec29d2e4d",
+          "50af633fd6e7f014974db761e71d900b179e354ed11df7660264c12742437c6d",
+          "3b40812430f428dedb40f97d888326697774c00d23998ecc2bff3e8f0d0be4aa",
+          "c9deb9250606b2ff4b425f444ae1a38c1d154813eb9ccb0e8001cf07a7447ad5",
+          "e81e50cdb6ffef96d3f392081851d78f65c39c746dc3cc6d56689edf4a48c43f",
+          "ed6015925691a5673cd7e35452d90d69e710083ae1e9ca67e676517a4532b725"
+        ]
+      }
+    }
+  ]
+}

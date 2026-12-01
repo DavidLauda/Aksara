@@ -1,0 +1,45 @@
+{
+  "beforeRun": "2026-12-01T15-01-10-088Z",
+  "afterRun": "2026-12-01T15-12-23-717Z",
+  "unchangedModelBytes": true,
+  "matched": [
+    {
+      "caseId": "real-package",
+      "mode": "cold",
+      "beforeVerifyMs": 28578,
+      "afterVerifyMs": 3893,
+      "beforeWallMs": 64356,
+      "afterWallMs": 35470,
+      "identicalOcrTranslationAndBoxes": true
+    },
+    {
+      "caseId": "real-package",
+      "mode": "warm",
+      "beforeVerifyMs": 0,
+      "afterVerifyMs": 0,
+      "beforeWallMs": 16663,
+      "afterWallMs": 17318,
+      "identicalOcrTranslationAndBoxes": true
+    },
+    {
+      "caseId": "indonesian-negation",
+      "mode": "cold",
+      "beforeVerifyMs": 26723,
+      "afterVerifyMs": 4025,
+      "beforeWallMs": 54853,
+      "afterWallMs": 32501,
+      "identicalOcrTranslationAndBoxes": true
+    },
+    {
+      "caseId": "indonesian-negation",
+      "mode": "warm",
+      "beforeVerifyMs": 0,
+      "afterVerifyMs": 0,
+      "beforeWallMs": 18471,
+      "afterWallMs": 16550,
+      "identicalOcrTranslationAndBoxes": true
+    }
+  ],
+  "finalRuns": 6,
+  "unmatchedFullComic": "regression only; not used for before/after timing claims"
+}

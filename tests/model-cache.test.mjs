@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { createModelCache } from '../src/model-cache-core.ts';
+import { createHash, webcrypto } from 'node:crypto';
+import { createModelCache, NATIVE_VERIFY_MAX_BYTES } from '../src/model-cache-core.ts';
 
 class MemoryCache {
   entries = new Map();
@@ -27,13 +27,17 @@ class MemoryStorage {
   }
   async delete(key) { return this.caches.delete(key); }
 }
-function fixture(overrides = {}) {
+function fixture(overrides = {}, pinnedBlocks = false) {
   const bodies = new Map([
     ['config.json', new TextEncoder().encode('{x}')],
     ['onnx/weights.onnx', new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])],
     ['tokenizer.json', new TextEncoder().encode('hello')],
   ]);
   const model = { modelId: 'tests/model', revision: 'pinned-test-revision', dtype: 'q8', files: [...bodies].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') })) };
+  if (pinnedBlocks) {
+    const file = model.files.find(file => file.path === 'onnx/weights.onnx'), bytes = bodies.get(file.path);
+    file.verification = { chunkBytes: 4, sha256: Array.from({ length: Math.ceil(bytes.length / 4) }, (_, index) => createHash('sha256').update(bytes.subarray(index * 4, index * 4 + 4)).digest('hex')) };
+  }
   const prefix = `https://huggingface.co/${model.modelId}/resolve/${model.revision}/`;
   const storage = new MemoryStorage();
   const calls = [];
@@ -50,6 +54,94 @@ function fixture(overrides = {}) {
   const cacheName = `aksara-nllb-${model.revision}-${model.dtype}`;
   return { api, bodies, model, storage, calls, prefix, cacheName, cache: () => storage.open(cacheName) };
 }
+
+test('native verification hashes bounded pinned blocks and checks bytes again on every verification', async () => {
+  const buffers = [];
+  const f = fixture({ digest: async bytes => { buffers.push([...bytes]); return webcrypto.subtle.digest('SHA-256', bytes); } }, true);
+  await f.api.prepareModel(); buffers.length = 0; const requests = f.calls.length;
+  await f.api.verifyModel();
+  assert.deepEqual(buffers.map(bytes => bytes.length), [3, 4, 4, 4, 1, 5]);
+  assert.deepEqual(buffers.slice(1, 5).flat(), [...f.bodies.get('onnx/weights.onnx')]);
+  buffers.length = 0; await f.api.verifyModel(); assert.equal(buffers.length, 6);
+  assert.equal(f.calls.length, requests, 'No checksum validation fetches model data.');
+});
+
+test('pinned native verification detects reordered, corrupted and forged-length blocks without trusting cache hashes', async () => {
+  for (const corrupted of [new Uint8Array([0, 1, 2, 3]), new Uint8Array([4, 0, 6, 7]), new Uint8Array([4]), new Uint8Array([4, 5, 6, 7, 8])]) {
+    const f = fixture({}, true); await f.api.prepareModel(); const cache = await f.cache();
+    await cache.put(`${f.prefix}onnx/weights.onnx?aksara-part=4`, new Response(corrupted, { headers: {
+      'content-length': '4', 'x-aksara-sha256': createHash('sha256').update(corrupted).digest('hex'),
+    } }));
+    const requests = f.calls.length;
+    await assert.rejects(f.api.verifyModel(), /MODEL_INTEGRITY_FAILED/);
+    assert.equal([...cache.entries.keys()].some(key => key.includes('weights.onnx')), false);
+    assert.equal((await f.api.getModelStatus()).cachedBytes, 8, 'Other verified assets survive.');
+    assert.equal(f.calls.length, requests, 'Repair remains explicit.');
+  }
+});
+
+test('native pinned blocks verify a legacy contiguous file across cache/body boundaries', async () => {
+  const buffers = [];
+  const f = fixture({ digest: async bytes => { buffers.push([...bytes]); return webcrypto.subtle.digest('SHA-256', bytes); } }, true);
+  await f.api.prepareModel(); const cache = await f.cache(), file = f.model.files.find(file => file.path === 'onnx/weights.onnx');
+  for (const key of [...cache.entries.keys()]) if (key.includes('weights.onnx')) await cache.delete(key);
+  await cache.put(`${f.prefix}${file.path}`, new Response(f.bodies.get(file.path), { headers: { 'content-length': String(file.bytes), 'x-aksara-sha256': file.sha256 } }));
+  buffers.length = 0;
+  assert.equal((await f.api.verifyModel()).ready, true);
+  assert.deepEqual(buffers.slice(1, 5).map(bytes => bytes.length), [4, 4, 4, 1]);
+});
+
+test('invalid pinned verification metadata fails before opening a cache or allocating a block', () => {
+  const f = fixture({}, true);
+  for (const verification of [
+    { chunkBytes: 0, sha256: [] }, { chunkBytes: NATIVE_VERIFY_MAX_BYTES + 1, sha256: ['0'.repeat(64)] },
+    { chunkBytes: 4.5, sha256: [] }, { chunkBytes: 4, sha256: ['0'.repeat(64)] },
+    { chunkBytes: 4, sha256: Array(4).fill('untrusted') },
+  ]) {
+    const model = structuredClone(f.model); model.files[1].verification = verification;
+    assert.throws(() => createModelCache(model, { storage: () => f.storage }), /INVALID_MODEL_MANIFEST/);
+  }
+  assert.equal(f.storage.opens, 0);
+});
+
+test('a cancellation while native hashing is pending settles after that block and preserves cached files', async () => {
+  const controller = new AbortController(); let cancelOnHash = false, hashes = 0;
+  const f = fixture({ digest: async bytes => {
+    hashes++; const result = await webcrypto.subtle.digest('SHA-256', bytes);
+    if (cancelOnHash) controller.abort(); return result;
+  } }, true);
+  await f.api.prepareModel(); hashes = 0; cancelOnHash = true;
+  await assert.rejects(f.api.verifyModel(undefined, controller.signal), /CANCELLED/);
+  assert.equal(hashes, 1); assert.equal((await f.api.getModelStatus()).cachedBytes, 21);
+  cancelOnHash = false; assert.equal((await f.api.verifyModel()).ready, true);
+});
+
+test('cancelling native verification during preparation cannot commit a ready marker and resume reuses verified ranges', async () => {
+  const controller = new AbortController(); let interrupted = false;
+  const f = fixture({ digest: async bytes => {
+    const result = await webcrypto.subtle.digest('SHA-256', bytes);
+    if (!interrupted && bytes.length === 4) { interrupted = true; controller.abort(); }
+    return result;
+  } }, true);
+  await assert.rejects(f.api.prepareModel(undefined, controller.signal), /CANCELLED/);
+  assert.equal(await (await f.cache()).match(`${f.prefix}onnx/weights.onnx`), undefined);
+  const partial = await f.api.getModelStatus(); assert.equal(partial.ready, false); assert.equal(partial.cachedBytes, 16);
+  const requests = f.calls.length, resumed = await f.api.prepareModel();
+  assert.equal(resumed.downloadedBytes, 5); assert.equal(f.calls.length - requests, 1);
+  assert.equal((await f.api.verifyModel()).ready, true);
+});
+
+test('native digest failures preserve valid files and verification can retry with the streaming fallback', async () => {
+  let fail = false;
+  const f = fixture({ digest: async bytes => { if (fail) throw new Error('Native digest unavailable'); return webcrypto.subtle.digest('SHA-256', bytes); } }, true);
+  await f.api.prepareModel(); fail = true;
+  await assert.rejects(f.api.verifyModel(), /Native digest unavailable/);
+  assert.equal((await f.api.getModelStatus()).cachedBytes, 21);
+  const fallback = createModelCache(f.model, { storage: () => f.storage, digest: null, partSize: 4, largeFileThreshold: 8 });
+  assert.equal((await fallback.verifyModel()).ready, true);
+  const cache = await f.cache(); await cache.put(`${f.prefix}onnx/weights.onnx?aksara-part=12`, new Response(new Uint8Array([99]), { headers: { 'content-length': '1' } }));
+  await assert.rejects(fallback.verifyModel(), /MODEL_INTEGRITY_FAILED/);
+});
 
 test('status, cache-only inference and missing-model checks never fetch or create a cache', async () => {
   const f = fixture();
