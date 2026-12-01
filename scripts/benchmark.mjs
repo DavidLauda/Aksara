@@ -158,6 +158,14 @@ try {
         if (!run.image.translation) throw new Error(JSON.stringify(run.image.translationError));
         assert.equal(run.image.translation.cold, mode === 'cold', 'Cold/warm condition changed; do not silently mislabel timing.');
         run.metrics = evaluateCase(item, run.image); run.ok = true;
+        // Outside the measured wall time: capture actual rendering and expose
+        // clipped/overflowing text separately from OCR and translation scores.
+        await page.locator('#sample').scrollIntoViewIfNeeded();
+        run.overlay = await page.locator('#aksara-root .translated-segment').evaluateAll(nodes => nodes.map(node => ({
+          segmentId: node.dataset.segmentId, overflow: node.dataset.overflow === 'true', hidden: node.hidden,
+          width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height,
+        })));
+        await page.screenshot({ path: join(directory, `${item.id}-${mode}-${repeat}.png`), fullPage: true });
       } catch (error) { run.wallMs ??= Math.round(performance.now() - started); run.error = error.message; }
       finally { run.memory = await observer.stop(); }
       report.runs.push(run); await saveReport(report, directory);

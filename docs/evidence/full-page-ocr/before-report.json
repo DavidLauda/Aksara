@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-11T14-42-00-994Z",
+  "generatedAt": "2026-11-11T14:42:00.995Z",
+  "corpus": {
+    "schemaVersion": 1,
+    "id": "aksara-starter-v2",
+    "description": "Three views of the same real comic and eight controlled layout cases. Not a representative real-comic evaluation set.",
+    "cases": [
+      {
+        "id": "real-full-page",
+        "file": "../tests/fixtures/comic-full.png",
+        "kind": "real",
+        "tags": [
+          "full-page",
+          "missing-text",
+          "cross-panel-lines"
+        ],
+        "regions": [
+          {
+            "id": "package",
+            "text": "We got this mysterious package.",
+            "box": {
+              "x": 190,
+              "y": 70,
+              "width": 170,
+              "height": 105
+            },
+            "referenceTranslation": "Kami mendapat paket misterius ini."
+          },
+          {
+            "id": "strange",
+            "text": "How strange.",
+            "box": {
+              "x": 475,
+              "y": 80,
+              "width": 180,
+              "height": 65
+            },
+            "referenceTranslation": "Aneh sekali."
+          },
+          {
+            "id": "empty",
+            "text": "Huh? There's nothing inside.",
+            "box": {
+              "x": 30,
+              "y": 440,
+              "width": 220,
+              "height": 100
+            },
+            "referenceTranslation": "Hah? Tidak ada apa-apa di dalamnya."
+          },
+          {
+            "id": "box",
+            "text": "It's just an empty cardbox.",
+            "box": {
+              "x": 200,
+              "y": 550,
+              "width": 140,
+              "height": 110
+            },
+            "referenceTranslation": "Ini hanya kotak kardus kosong."
+          },
+          {
+            "id": "mine",
+            "text": "Oh, that's mine!",
+            "box": {
+              "x": 550,
+              "y": 480,
+              "width": 155,
+              "height": 100
+            },
+            "referenceTranslation": "Oh, itu milikku!"
+          },
+          {
+            "id": "title",
+            "text": "War and Peas",
+            "box": {
+              "x": 255,
+              "y": 830,
+              "width": 255,
+              "height": 45
+            },
+            "referenceTranslation": "War and Peas"
+          }
+        ],
+        "provenance": "Same War and Peas comic as the user regression crops; public original https://warandpeas.com/2025/01/19/mysterious-box/ (768x891 JPEG losslessly converted to PNG). Development-only; no redistribution rights inferred.",
+        "reviewNotes": "Full-page regression from the same comic, not a new independent quality sample. Keep five dialogue bubbles separate; title is a proper name. Preserve the original spelling cardbox.",
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "ind_Latn",
+        "width": 768,
+        "height": 891,
+        "sha256": "321232a6efaa0ce5d5fb546adec251d475921a81d521f76d3611cfda363e6e6b"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "caseId": "real-full-page",
+      "kind": "real",
+      "mode": "cold",
+      "repeat": 1,
+      "ok": true,
+      "wallMs": 133729,
+      "image": {
+        "animated": false,
+        "byteLength": 894315,
+        "context": "offscreen",
+        "height": 891,
+        "mimeType": "image/png",
+        "ocr": {
+          "confidence": 0.88,
+          "elapsedMs": 1404,
+          "imageHeight": 891,
+          "imageWidth": 768,
+          "layout": {
+            "candidates": 4,
+            "layoutMs": 94,
+            "recoveredRegions": 0,
+            "recoveryAttempts": 0,
+            "recoveryMs": 0
+          },
+          "lines": [
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 30,
+                "width": 152,
+                "x": 200,
+                "y": 75
+              },
+              "confidence": 0.84,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s1",
+              "text": "We got this",
+              "visualRegionId": "v2"
+            },
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 54,
+                "width": 435,
+                "x": 207,
+                "y": 90
+              },
+              "confidence": 0.96,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s2",
+              "text": "mysterious How strange."
+            },
+            {
+              "blockId": "b2",
+              "box": {
+                "height": 37,
+                "width": 34,
+                "x": 619,
+                "y": 247
+              },
+              "confidence": 0.29,
+              "lowConfidence": true,
+              "paragraphId": "b2p1",
+              "segmentId": "s3",
+              "text": "i)"
+            },
+            {
+              "blockId": "b3",
+              "box": {
+                "height": 30,
+                "width": 181,
+                "x": 35,
+                "y": 477
+              },
+              "confidence": 0.84,
+              "lowConfidence": false,
+              "paragraphId": "b3p1",
+              "segmentId": "s4",
+              "text": "There's nothing",
+              "visualRegionId": "v133"
+            },
+            {
+              "blockId": "b3",
+              "box": {
+                "height": 22,
+                "width": 82,
+                "x": 84,
+                "y": 512
+              },
+              "confidence": 0.94,
+              "lowConfidence": false,
+              "paragraphId": "b3p1",
+              "segmentId": "s5",
+              "text": "inside.",
+              "visualRegionId": "v133"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 30,
+                "width": 98,
+                "x": 217,
+                "y": 558
+              },
+              "confidence": 0.92,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s6",
+              "text": "It's just",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 29,
+                "width": 120,
+                "x": 206,
+                "y": 591
+              },
+              "confidence": 0.95,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s7",
+              "text": "an empty",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 26,
+                "width": 100,
+                "x": 216,
+                "y": 623
+              },
+              "confidence": 0.71,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s8",
+              "text": "cardpox.",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b5",
+              "box": {
+                "height": 32,
+                "width": 238,
+                "x": 263,
+                "y": 836
+              },
+              "confidence": 0.93,
+              "lowConfidence": false,
+              "paragraphId": "b5p1",
+              "segmentId": "s9",
+              "text": "War and Peas"
+            }
+          ],
+          "lowConfidence": true,
+          "sourceLanguage": "eng_Latn",
+          "targetLanguage": "ind_Latn",
+          "text": "We got this\nmysterious How strange.\n\ni)\n\nThere's nothing\ninside.\n\nIt's just\nan empty\ncardpox.\n\nWar and Peas",
+          "truncated": false
+        },
+        "sha256": "9d7aae76dfc66484c20a64b21b1be134edbaae2d0021849179ac196faf6f2a3a",
+        "translation": {
+          "cold": true,
+          "elapsedMs": 131958,
+          "inferenceCalls": 6,
+          "model": "Xenova/nllb-200-distilled-600M",
+          "partial": false,
+          "sameLanguage": false,
+          "segments": [
+            {
+              "box": {
+                "height": 30,
+                "width": 152,
+                "x": 200,
+                "y": 75
+              },
+              "lowConfidence": false,
+              "segmentId": "s1",
+              "sourceText": "We got this",
+              "translatedText": "Kita bisa melakukannya."
+            },
+            {
+              "box": {
+                "height": 54,
+                "width": 435,
+                "x": 207,
+                "y": 90
+              },
+              "lowConfidence": false,
+              "segmentId": "s2",
+              "sourceText": "mysterious How strange.",
+              "translatedText": "misterius betapa anehnya."
+            },
+            {
+              "box": {
+                "height": 37,
+                "width": 34,
+                "x": 619,
+                "y": 247
+              },
+              "lowConfidence": true,
+              "segmentId": "s3",
+              "sourceText": "i)",
+              "translatedText": "(i)"
+            },
+            {
+              "box": {
+                "height": 57,
+                "width": 181,
+                "x": 35,
+                "y": 477
+              },
+              "lowConfidence": false,
+              "segmentId": "g-s4",
+              "sourceLineIds": [
+                "s4",
+                "s5"
+              ],
+              "sourceText": "There's nothing inside.",
+              "textAlign": "center",
+              "translatedText": "Tidak ada apa-apa di dalam."
+            },
+            {
+              "box": {
+                "height": 91,
+                "width": 120,
+                "x": 206,
+                "y": 558
+              },
+              "lowConfidence": false,
+              "segmentId": "g-s6",
+              "sourceLineIds": [
+                "s6",
+                "s7",
+                "s8"
+              ],
+              "sourceText": "It's just an empty cardpox.",
+              "textAlign": "center",
+              "translatedText": "Ini hanya cacar air kosong."
+            },
+            {
+              "box": {
+                "height": 32,
+                "width": 238,
+                "x": 263,
+                "y": 836
+              },
+              "lowConfidence": false,
+              "segmentId": "s9",
+              "sourceText": "War and Peas",
+              "translatedText": "Perang dan kacang"
+            }
+          ],
+          "skippedSegments": 0,
+          "sourceLanguage": "eng_Latn",
+          "targetLanguage": "ind_Latn",
+          "text": "Kita bisa melakukannya.\nmisterius betapa anehnya.\n(i)\nTidak ada apa-apa di dalam.\nIni hanya cacar air kosong.\nPerang dan kacang",
+          "timing": {
+            "inferenceMs": 107018,
+            "loadMs": 11684,
+            "verifyMs": 13215
+          }
+        },
+        "width": 768
+      },
+      "metrics": {
+        "ocr": {
+          "characterEdits": 31,
+          "referenceCharacters": 131,
+          "cer": 0.2366412213740458,
+          "wordEdits": 6,
+          "referenceWords": 22,
+          "wer": 0.2727272727272727
+        },
+        "regions": [
+          {
+            "id": "package",
+            "expectedText": "We got this mysterious package.",
+            "observedText": "We got this",
+            "ocr": {
+              "characterEdits": 20,
+              "referenceCharacters": 31,
+              "cer": 0.6451612903225806,
+              "wordEdits": 2,
+              "referenceWords": 5,
+              "wer": 0.4
+            },
+            "detectedLines": 1,
+            "groups": [
+              "s1"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "strange",
+            "expectedText": "How strange.",
+            "observedText": "",
+            "ocr": {
+              "characterEdits": 12,
+              "referenceCharacters": 12,
+              "cer": 1,
+              "wordEdits": 2,
+              "referenceWords": 2,
+              "wer": 1
+            },
+            "detectedLines": 0,
+            "groups": [],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "empty",
+            "expectedText": "Huh? There's nothing inside.",
+            "observedText": "There's nothing inside.",
+            "ocr": {
+              "characterEdits": 5,
+              "referenceCharacters": 28,
+              "cer": 0.17857142857142858,
+              "wordEdits": 1,
+              "referenceWords": 4,
+              "wer": 0.25
+            },
+            "detectedLines": 2,
+            "groups": [
+              "g-s4"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "box",
+            "expectedText": "It's just an empty cardbox.",
+            "observedText": "It's just an empty cardpox.",
+            "ocr": {
+              "characterEdits": 1,
+              "referenceCharacters": 27,
+              "cer": 0.037037037037037035,
+              "wordEdits": 1,
+              "referenceWords": 5,
+              "wer": 0.2
+            },
+            "detectedLines": 3,
+            "groups": [
+              "g-s6"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "mine",
+            "expectedText": "Oh, that's mine!",
+            "observedText": "",
+            "ocr": {
+              "characterEdits": 16,
+              "referenceCharacters": 16,
+              "cer": 1,
+              "wordEdits": 3,
+              "referenceWords": 3,
+              "wer": 1
+            },
+            "detectedLines": 0,
+            "groups": [],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "title",
+            "expectedText": "War and Peas",
+            "observedText": "War and Peas",
+            "ocr": {
+              "characterEdits": 0,
+              "referenceCharacters": 12,
+              "cer": 0,
+              "wordEdits": 0,
+              "referenceWords": 3,
+              "wer": 0
+            },
+            "detectedLines": 1,
+            "groups": [
+              "s9"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          }
+        ],
+        "grouping": {
+          "truePairs": 4,
+          "mergedPairs": 0,
+          "splitPairs": 0,
+          "precision": 1,
+          "recall": 1,
+          "mergedGroups": [],
+          "splitRegions": [],
+          "missingRegions": [
+            "strange",
+            "mine"
+          ],
+          "unassignedLines": 2,
+          "untranslatedLines": 0,
+          "multiplyAssignedLines": 0
+        },
+        "partial": false,
+        "translationReview": "pending-human-review"
+      },
+      "memory": {
+        "status": "not-measured"
+      }
+    },
+    {
+      "caseId": "real-full-page",
+      "kind": "real",
+      "mode": "warm",
+      "repeat": 1,
+      "ok": true,
+      "wallMs": 105805,
+      "image": {
+        "animated": false,
+        "byteLength": 894315,
+        "context": "offscreen",
+        "height": 891,
+        "mimeType": "image/png",
+        "ocr": {
+          "confidence": 0.88,
+          "elapsedMs": 1156,
+          "imageHeight": 891,
+          "imageWidth": 768,
+          "layout": {
+            "candidates": 4,
+            "layoutMs": 73,
+            "recoveredRegions": 0,
+            "recoveryAttempts": 0,
+            "recoveryMs": 0
+          },
+          "lines": [
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 30,
+                "width": 152,
+                "x": 200,
+                "y": 75
+              },
+              "confidence": 0.84,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s1",
+              "text": "We got this",
+              "visualRegionId": "v2"
+            },
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 54,
+                "width": 435,
+                "x": 207,
+                "y": 90
+              },
+              "confidence": 0.96,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s2",
+              "text": "mysterious How strange."
+            },
+            {
+              "blockId": "b2",
+              "box": {
+                "height": 37,
+                "width": 34,
+                "x": 619,
+                "y": 247
+              },
+              "confidence": 0.29,
+              "lowConfidence": true,
+              "paragraphId": "b2p1",
+              "segmentId": "s3",
+              "text": "i)"
+            },
+            {
+              "blockId": "b3",
+              "box": {
+                "height": 30,
+                "width": 181,
+                "x": 35,
+                "y": 477
+              },
+              "confidence": 0.84,
+              "lowConfidence": false,
+              "paragraphId": "b3p1",
+              "segmentId": "s4",
+              "text": "There's nothing",
+              "visualRegionId": "v133"
+            },
+            {
+              "blockId": "b3",
+              "box": {
+                "height": 22,
+                "width": 82,
+                "x": 84,
+                "y": 512
+              },
+              "confidence": 0.94,
+              "lowConfidence": false,
+              "paragraphId": "b3p1",
+              "segmentId": "s5",
+              "text": "inside.",
+              "visualRegionId": "v133"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 30,
+                "width": 98,
+                "x": 217,
+                "y": 558
+              },
+              "confidence": 0.92,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s6",
+              "text": "It's just",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 29,
+                "width": 120,
+                "x": 206,
+                "y": 591
+              },
+              "confidence": 0.95,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s7",
+              "text": "an empty",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b4",
+              "box": {
+                "height": 26,
+                "width": 100,
+                "x": 216,
+                "y": 623
+              },
+              "confidence": 0.71,
+              "lowConfidence": false,
+              "paragraphId": "b4p1",
+              "segmentId": "s8",
+              "text": "cardpox.",
+              "visualRegionId": "v152"
+            },
+            {
+              "blockId": "b5",
+              "box": {
+                "height": 32,
+                "width": 238,
+                "x": 263,
+                "y": 836
+              },
+              "confidence": 0.93,
+              "lowConfidence": false,
+              "paragraphId": "b5p1",
+              "segmentId": "s9",
+              "text": "War and Peas"
+            }
+          ],
+          "lowConfidence": true,
+          "sourceLanguage": "eng_Latn",
+          "targetLanguage": "ind_Latn",
+          "text": "We got this\nmysterious How strange.\n\ni)\n\nThere's nothing\ninside.\n\nIt's just\nan empty\ncardpox.\n\nWar and Peas",
+          "truncated": false
+        },
+        "sha256": "9d7aae76dfc66484c20a64b21b1be134edbaae2d0021849179ac196faf6f2a3a",
+        "translation": {
+          "cold": false,
+          "elapsedMs": 104400,
+          "inferenceCalls": 6,
+          "model": "Xenova/nllb-200-distilled-600M",
+          "partial": false,
+          "sameLanguage": false,
+          "segments": [
+            {
+              "box": {
+                "height": 30,
+                "width": 152,
+                "x": 200,
+                "y": 75
+              },
+              "lowConfidence": false,
+              "segmentId": "s1",
+              "sourceText": "We got this",
+              "translatedText": "Kita bisa melakukannya."
+            },
+            {
+              "box": {
+                "height": 54,
+                "width": 435,
+                "x": 207,
+                "y": 90
+              },
+              "lowConfidence": false,
+              "segmentId": "s2",
+              "sourceText": "mysterious How strange.",
+              "translatedText": "misterius betapa anehnya."
+            },
+            {
+              "box": {
+                "height": 37,
+                "width": 34,
+                "x": 619,
+                "y": 247
+              },
+              "lowConfidence": true,
+              "segmentId": "s3",
+              "sourceText": "i)",
+              "translatedText": "(i)"
+            },
+            {
+              "box": {
+                "height": 57,
+                "width": 181,
+                "x": 35,
+                "y": 477
+              },
+              "lowConfidence": false,
+              "segmentId": "g-s4",
+              "sourceLineIds": [
+                "s4",
+                "s5"
+              ],
+              "sourceText": "There's nothing inside.",
+              "textAlign": "center",
+              "translatedText": "Tidak ada apa-apa di dalam."
+            },
+            {
+              "box": {
+                "height": 91,
+                "width": 120,
+                "x": 206,
+                "y": 558
+              },
+              "lowConfidence": false,
+              "segmentId": "g-s6",
+              "sourceLineIds": [
+                "s6",
+                "s7",
+                "s8"
+              ],
+              "sourceText": "It's just an empty cardpox.",
+              "textAlign": "center",
+              "translatedText": "Ini hanya cacar air kosong."
+            },
+            {
+              "box": {
+                "height": 32,
+                "width": 238,
+                "x": 263,
+                "y": 836
+              },
+              "lowConfidence": false,
+              "segmentId": "s9",
+              "sourceText": "War and Peas",
+              "translatedText": "Perang dan kacang"
+            }
+          ],
+          "skippedSegments": 0,
+          "sourceLanguage": "eng_Latn",
+          "targetLanguage": "ind_Latn",
+          "text": "Kita bisa melakukannya.\nmisterius betapa anehnya.\n(i)\nTidak ada apa-apa di dalam.\nIni hanya cacar air kosong.\nPerang dan kacang",
+          "timing": {
+            "inferenceMs": 104330,
+            "loadMs": 0,
+            "verifyMs": 0
+          }
+        },
+        "width": 768
+      },
+      "metrics": {
+        "ocr": {
+          "characterEdits": 31,
+          "referenceCharacters": 131,
+          "cer": 0.2366412213740458,
+          "wordEdits": 6,
+          "referenceWords": 22,
+          "wer": 0.2727272727272727
+        },
+        "regions": [
+          {
+            "id": "package",
+            "expectedText": "We got this mysterious package.",
+            "observedText": "We got this",
+            "ocr": {
+              "characterEdits": 20,
+              "referenceCharacters": 31,
+              "cer": 0.6451612903225806,
+              "wordEdits": 2,
+              "referenceWords": 5,
+              "wer": 0.4
+            },
+            "detectedLines": 1,
+            "groups": [
+              "s1"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "strange",
+            "expectedText": "How strange.",
+            "observedText": "",
+            "ocr": {
+              "characterEdits": 12,
+              "referenceCharacters": 12,
+              "cer": 1,
+              "wordEdits": 2,
+              "referenceWords": 2,
+              "wer": 1
+            },
+            "detectedLines": 0,
+            "groups": [],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "empty",
+            "expectedText": "Huh? There's nothing inside.",
+            "observedText": "There's nothing inside.",
+            "ocr": {
+              "characterEdits": 5,
+              "referenceCharacters": 28,
+              "cer": 0.17857142857142858,
+              "wordEdits": 1,
+              "referenceWords": 4,
+              "wer": 0.25
+            },
+            "detectedLines": 2,
+            "groups": [
+              "g-s4"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "box",
+            "expectedText": "It's just an empty cardbox.",
+            "observedText": "It's just an empty cardpox.",
+            "ocr": {
+              "characterEdits": 1,
+              "referenceCharacters": 27,
+              "cer": 0.037037037037037035,
+              "wordEdits": 1,
+              "referenceWords": 5,
+              "wer": 0.2
+            },
+            "detectedLines": 3,
+            "groups": [
+              "g-s6"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "mine",
+            "expectedText": "Oh, that's mine!",
+            "observedText": "",
+            "ocr": {
+              "characterEdits": 16,
+              "referenceCharacters": 16,
+              "cer": 1,
+              "wordEdits": 3,
+              "referenceWords": 3,
+              "wer": 1
+            },
+            "detectedLines": 0,
+            "groups": [],
+            "split": false,
+            "untranslatedLines": 0
+          },
+          {
+            "id": "title",
+            "expectedText": "War and Peas",
+            "observedText": "War and Peas",
+            "ocr": {
+              "characterEdits": 0,
+              "referenceCharacters": 12,
+              "cer": 0,
+              "wordEdits": 0,
+              "referenceWords": 3,
+              "wer": 0
+            },
+            "detectedLines": 1,
+            "groups": [
+              "s9"
+            ],
+            "split": false,
+            "untranslatedLines": 0
+          }
+        ],
+        "grouping": {
+          "truePairs": 4,
+          "mergedPairs": 0,
+          "splitPairs": 0,
+          "precision": 1,
+          "recall": 1,
+          "mergedGroups": [],
+          "splitRegions": [],
+          "missingRegions": [
+            "strange",
+            "mine"
+          ],
+          "unassignedLines": 2,
+          "untranslatedLines": 0,
+          "multiplyAssignedLines": 0
+        },
+        "partial": false,
+        "translationReview": "pending-human-review"
+      },
+      "memory": {
+        "status": "not-measured"
+      }
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "ok": true,
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16477155328
+  },
+  "memorySampling": {
+    "enabled": false,
+    "intervalMs": 2000,
+    "note": "Optional aggregate task-browser private bytes / summed working sets. Excludes dedicated GPU VRAM; shared resident pages may be double-counted. Sampling perturbs timing; no allocation ceiling is established."
+  },
+  "fingerprints": {
+    "scripts/benchmark.mjs": "9994ecc98cbce5715b9624136767089e32bbefe459b54e05243913da36cf0ea3",
+    "scripts/benchmark/metrics.mjs": "ffc274584707a78e3d87558fd3440697e45dc0a99a7463b361bfc2bc7b2eed75",
+    "benchmarks/corpus.json": "589276dc7d39abca56708566c26b01eaabbd0015ad2633240bf6774d9b3d8f72",
+    "src/light-regions.ts": "7147a3af6824687918ee9eb28a86b424ba2094b4db4837592a3d2549af6da70d",
+    "src/ocr-result.ts": "02d51f2a570e734136466586ffd2890807f0233f1f9d9dd488f296de11c77a2f",
+    "src/translation-result.ts": "f6c33f14504b83b79a1ae3ee70de62084724c97e210757bd669f676bb359dd57",
+    "src/translation.ts": "4a9ecd589220ddcd9601343edac8a5a7b10057c30acba27903ee58cf9d6bca32",
+    "src/model-cache-core.ts": "b90556ced311b3433ab9efd2f67b087090fa34bd3fda772bf76dd1aa86c6ccbe",
+    "src/gpu.ts": "f06ef88d100c3a25837b8be2932b3098c97be79e017ba991fb7f64ad3e3cb309",
+    "dist/background.js": "4782051e066a9ea2fb63091425c059e3fad7749cdb6f9240b7f51a29ce964514",
+    "dist/offscreen.js": "eb8409da8683f3b5bbcffd4b482ba7833b9773383d748c32494c002a11cd599f",
+    "dist/content.js": "f2b818d6ef26991f9a585ef82af04f3510ee8bfc34778f2c3dbeb1fc66db4f7b",
+    "dist/manifest.json": "9353309b6df44fcfed3a38ae3e6373db959ca0f830384d8f72ef973224969f07"
+  },
+  "modelManifest": {
+    "modelId": "Xenova/nllb-200-distilled-600M",
+    "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+    "dtype": "q8",
+    "license": "CC-BY-NC-4.0",
+    "files": [
+      {
+        "path": "config.json",
+        "bytes": 873,
+        "sha256": "52f035acb54ac80e5ef7fe78d6967f8ddf8e8799f078d1a92a2c8168d8ff4a20"
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 189,
+        "sha256": "1ce846259ae04c572ae1863e358534bbc376ff3d3f100b1494feda6200b51de8"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 17331224,
+        "sha256": "8ac789ad7dabea44d41537822d48c516ba358374c51813e2cba78c006e150c94"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 544,
+        "sha256": "ddf411c9f790d081e72de76bb8e8b714d74e160e61bc10c9bd8f56022dcd7fd7"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "bytes": 3548,
+        "sha256": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e"
+      },
+      {
+        "path": "onnx/encoder_model_quantized.onnx",
+        "bytes": 419120483,
+        "sha256": "5cde664eacba07a62f198857ec6c06e09572b1ebb77c8137f1fa99ac604a3a28"
+      },
+      {
+        "path": "onnx/decoder_model_merged_quantized.onnx",
+        "bytes": 475505771,
+        "sha256": "dd66608c2a4194e78f95548fa0e64f24302303698c5b09fa8e1f9e16ec00676b"
+      }
+    ]
+  },
+  "gitCommit": "dac86621f6e5cd7879f268bc1efbc66978c45374",
+  "browser": "156.0.8078.4",
+  "extensionVersion": "0.8.0",
+  "modelStatus": {
+    "ready": true,
+    "cachedBytes": 911962632,
+    "totalBytes": 911962632,
+    "missingBytes": 0,
+    "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+    "modelId": "Xenova/nllb-200-distilled-600M",
+    "dtype": "q8",
+    "cache": "aksara-nllb-261c31d1a5732c67cdd16d80e8d6088507c7ccea-q8"
+  },
+  "gpu": {
+    "serviceWorker": {
+      "available": true,
+      "computeResult": 42,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "turing",
+        "description": ""
+      },
+      "shaderF16": true,
+      "limits": {
+        "maxBufferSize": 2147483648,
+        "maxStorageBufferBindingSize": 2147483644
+      },
+      "storage": {
+        "quota": 31736974487,
+        "usage": 2204433559,
+        "usageDetails": {
+          "caches": 2183308032,
+          "indexedDB": 20526358,
+          "serviceWorkerRegistrations": 599169
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+    },
+    "offscreenWorker": {
+      "available": true,
+      "computeResult": 42,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "turing",
+        "description": ""
+      },
+      "shaderF16": true,
+      "limits": {
+        "maxBufferSize": 2147483648,
+        "maxStorageBufferBindingSize": 2147483644
+      },
+      "storage": {
+        "quota": 31705291927,
+        "usage": 2204433559,
+        "usageDetails": {
+          "caches": 2183308032,
+          "indexedDB": 20526358,
+          "serviceWorkerRegistrations": 599169
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+    }
+  },
+  "preferencesRestored": true,
+  "offlineDuringMeasurements": true,
+  "completedAt": "2026-11-11T14:46:04.813Z"
+}

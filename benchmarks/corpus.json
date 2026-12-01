@@ -1,8 +1,93 @@
 {
   "schemaVersion": 1,
-  "id": "aksara-starter-v1",
-  "description": "Two real panels and eight controlled layout cases. Not a representative real-comic evaluation set.",
+  "id": "aksara-starter-v2",
+  "description": "Three views of the same real comic and eight controlled layout cases. Not a representative real-comic evaluation set.",
   "cases": [
+    {
+      "id": "real-full-page",
+      "file": "../tests/fixtures/comic-full.png",
+      "kind": "real",
+      "tags": [
+        "full-page",
+        "missing-text",
+        "cross-panel-lines"
+      ],
+      "regions": [
+        {
+          "id": "package",
+          "text": "We got this mysterious package.",
+          "box": {
+            "x": 190,
+            "y": 70,
+            "width": 170,
+            "height": 105
+          },
+          "referenceTranslation": "Kami mendapat paket misterius ini."
+        },
+        {
+          "id": "strange",
+          "text": "How strange.",
+          "box": {
+            "x": 475,
+            "y": 80,
+            "width": 180,
+            "height": 65
+          },
+          "referenceTranslation": "Aneh sekali."
+        },
+        {
+          "id": "empty",
+          "text": "Huh? There's nothing inside.",
+          "box": {
+            "x": 30,
+            "y": 440,
+            "width": 220,
+            "height": 100
+          },
+          "referenceTranslation": "Hah? Tidak ada apa-apa di dalamnya."
+        },
+        {
+          "id": "box",
+          "text": "It's just an empty cardbox.",
+          "box": {
+            "x": 200,
+            "y": 550,
+            "width": 140,
+            "height": 110
+          },
+          "referenceTranslation": "Ini hanya kotak kardus kosong."
+        },
+        {
+          "id": "mine",
+          "text": "Oh, that's mine!",
+          "box": {
+            "x": 550,
+            "y": 480,
+            "width": 155,
+            "height": 100
+          },
+          "referenceTranslation": "Oh, itu milikku!"
+        },
+        {
+          "id": "title",
+          "text": "War and Peas",
+          "box": {
+            "x": 255,
+            "y": 830,
+            "width": 255,
+            "height": 45
+          },
+          "referenceTranslation": "War and Peas"
+        }
+      ],
+      "provenance": "Same War and Peas comic as the user regression crops; public original https://warandpeas.com/2025/01/19/mysterious-box/ (768x891 JPEG losslessly converted to PNG). Development-only; no redistribution rights inferred.",
+      "reviewNotes": "Full-page regression from the same comic, not a new independent quality sample. Keep five dialogue bubbles separate; title is a proper name. Preserve the original spelling cardbox.",
+      "sourceLanguage": "eng_Latn",
+      "targetLanguage": "ind_Latn",
+      "width": 768,
+      "height": 891,
+      "sha256": "321232a6efaa0ce5d5fb546adec251d475921a81d521f76d3611cfda363e6e6b"
+    },
     {
       "id": "real-package",
       "file": "../tests/fixtures/comic-context.png",

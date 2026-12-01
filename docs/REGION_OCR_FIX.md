@@ -1,5 +1,7 @@
 # Enclosed light-region OCR recovery — 0.6.1
 
+Historical record: [0.8.1 extends recovery to partially readable full pages](FULL_PAGE_OCR.md) and raises the bounded crop-count limit to six. The original 0.6.1 behavior and measurements below are preserved for comparison.
+
 Date: 7 November 2026. Phase 7, step 2: fix the two failures found by the starter benchmark. The corpus pixels, transcripts and references stay unchanged; model weights/configuration, integrity checks, permissions and local-only inference stay unchanged.
 
 ## Problem and diagnosis

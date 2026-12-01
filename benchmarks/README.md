@@ -1,6 +1,6 @@
 # Aksara local speed and quality benchmark
 
-The starter corpus is ready without collecting more panels: two user-supplied War and Peas crops plus eight Aksara-authored controlled bubble/text layouts. They test the reported failure and specific edge cases. **This is not yet a representative real-comic dataset.** Synthetic results must never be presented as real-comic accuracy. More independent real panels from the user's reading material can extend coverage later; they are optional for running this baseline.
+The starter corpus has three views of the same War and Peas comic (two user-supplied crops and the original full page) plus eight Aksara-authored controlled bubble/text layouts. They test the reported failure and specific edge cases. **This is not yet a representative real-comic dataset.** The full page is a regression case, not a new independent quality sample. Synthetic results must never be presented as real-comic accuracy. More independent real panels from the user's reading material can extend coverage later; they are optional for running this baseline.
 
 ## Run
 
@@ -11,7 +11,7 @@ npm run build
 npm run benchmark
 ```
 
-The default runs one **cold + warm pair per case** (20 actual OCR → NLLB requests), sequentially. It does not download model weights or use an API. If the isolated profile lacks the pinned q8 model, prepare it explicitly through the existing Setup flow before running. Fixture server port 80 and `.test-profile-current` must be free; do not run other browser suites concurrently. Your regular Chrome profile is not used. Fixture-only language/site/contrast preferences are restored afterward.
+The default runs one **cold + warm pair per case** (22 actual OCR → NLLB requests), sequentially. It does not download model weights or use an API. If the isolated profile lacks the pinned q8 model, prepare it explicitly through the existing Setup flow before running. Fixture server port 80 and `.test-profile-current` must be free; do not run other browser suites concurrently. Your regular Chrome profile is not used. Fixture-only language/site/contrast preferences are restored afterward.
 
 For a focused or longer experiment:
 
@@ -28,6 +28,7 @@ Results go to a new `test-results/benchmark/<timestamp>/` folder; `latest.json` 
 - `report.json`: full annotations, fixture hashes, actual bounded OCR/translation output, per-stage timing, grouping/error metrics, optional memory samples, browser/GPU/CPU/model identity and source/build fingerprints.
 - `report.md`: timing/accuracy table and source/OCR/translation comparisons.
 - `review-template.json`: an editable worksheet with null semantic ratings. Copy it before reviewing; incremental report writes do not overwrite reviews.
+- `<case>-<mode>-<repeat>.png`: actual overlay screenshots, captured after the timed request. JSON also records per-segment hidden/overflow states separately from OCR scores.
 
 These artifacts intentionally contain the development fixture text. They are local files under ignored `test-results`, not a production telemetry/history feature. The benchmark loads a fixture page, then sets Chromium offline during measurements. HTTPS routes also have a defensive block; recorded external requests must remain empty. No annotations or reference words are passed to OCR, the model or the content script. Only the actual image pixels enter the existing page pipeline. The isolated-world harness observes genuine messages and never substitutes results.
 

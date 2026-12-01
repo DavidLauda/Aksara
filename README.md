@@ -1,6 +1,6 @@
 # Aksara
 
-A Chrome Manifest V3 extension for private image translation using Tesseract.js and Transformers.js. **Version 0.8.0 is a research preview**, with an in-page floating menu, a compact glass toolbar, local translations over matching image text, bounded OCR recovery and a packaged privacy notice. Sources are English and Indonesian; targets are Indonesian, English and French. The original image stays in place, with selectable DOM text on an opaque backing. See the [PRD](PRD.md), [toolbar design](docs/OVERLAY_UI.md), [popup and rounded text surfaces](docs/POPUP_UI.md), [OCR/context fix](docs/REGION_OCR_FIX.md), [hardening and release decision](docs/PHASE_6.md) and [overlay details](docs/PHASE_5.md).
+A Chrome Manifest V3 extension for private image translation using Tesseract.js and Transformers.js. **Version 0.8.1 is a research preview**, with an in-page floating menu, a compact glass toolbar, local translations over matching image text, selective full-page OCR recovery and a packaged privacy notice. Sources are English and Indonesian; targets are Indonesian, English and French. The original image stays in place, with selectable DOM text on an opaque backing. See the [PRD](PRD.md), [toolbar design](docs/OVERLAY_UI.md), [popup and rounded text surfaces](docs/POPUP_UI.md), [OCR/context fix](docs/REGION_OCR_FIX.md), [hardening and release decision](docs/PHASE_6.md) and [overlay details](docs/PHASE_5.md).
 
 ## Build and load
 
@@ -79,7 +79,7 @@ Reports and screenshots are written to `test-results/`. Image and translation pa
 
 The manifest's minimum version is Chrome 124; validation here uses Chromium 156 on one Windows/AMD machine. Older Chrome versions and other GPU vendors still need device coverage. Download size is not runtime memory usage.
 
-`npm run benchmark` runs the [local speed/quality starter benchmark](benchmarks/README.md): two actual comic panels and eight controlled text layouts, each cold and warm. It records OCR/grouping errors and stage timing with a translation-review worksheet; it does not automatically grade meaning or establish representative comic accuracy. Use `-- --memory` for optional Windows process-memory sampling. Results remain under ignored `test-results/benchmark/`; no fixture or benchmark code ships in the extension.
+`npm run benchmark` runs the [local speed/quality starter benchmark](benchmarks/README.md): the full comic, two crops of that same artwork, and eight controlled text layouts, each cold and warm. It records OCR/grouping errors, actual overlay screenshots and stage timing with a translation-review worksheet; it does not automatically grade meaning or establish representative comic accuracy. See the [0.8.1 selective full-page recovery change](docs/FULL_PAGE_OCR.md). Use `-- --memory` for optional Windows process-memory sampling. Results remain under ignored `test-results/benchmark/`; no fixture or benchmark code ships in the extension.
 
 ## Model licensing
 

@@ -1,11 +1,60 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_LANGUAGES, SOURCE_LANGUAGES, TARGET_LANGUAGES, languageSettings, ocrLanguage } from '../src/languages.ts';
-import { normalizeOcr, mergeRecoveredOcr, OCR_LIMITS } from '../src/ocr-result.ts';
+import { normalizeOcr, mergeRecoveredOcr, reconcileRegionOcr, OCR_LIMITS } from '../src/ocr-result.ts';
+import { groupTextRegions } from '../src/translation-result.ts';
 
 const line = (text, confidence = 95, bbox = { x0: 12, y0: 20, x1: 180, y1: 60 }) => ({ text, confidence, bbox });
 const page = (lines, text = 'Open the door.', confidence = 95) => ({ text, confidence, blocks: [{ paragraphs: [{ lines }] }] });
 const normalize = data => normalizeOcr(data, 640, 280, DEFAULT_LANGUAGES, 123.4);
+
+test('words spanning different bubbles are separated without discarding unknown words', () => {
+  const words = [line('inside.', 90, { x0: 20, y0: 40, x1: 90, y1: 60 }), line('Oh,', 95, { x0: 400, y0: 40, x1: 440, y1: 60 }), line('outside', 70, { x0: 520, y0: 40, x1: 590, y1: 60 })];
+  const result = normalizeOcr(page([{ ...line('inside. Oh, outside', 85, { x0: 20, y0: 40, x1: 590, y1: 60 }), words }]), 640, 280, DEFAULT_LANGUAGES, 10,
+    box => box.width > 200 ? undefined : box.x < 150 ? 'left' : box.x < 500 ? 'right' : undefined);
+  assert.deepEqual(result.lines.map(row => [row.text, row.visualRegionId]), [['inside.', 'left'], ['Oh,', 'right'], ['outside', undefined]]);
+  assert.deepEqual(result.lines.map(row => row.box.width), [70, 40, 70]);
+});
+
+test('selective recovery replaces only its own bubble and retains unaffected or failed baseline text', () => {
+  const base = normalize(page([line('partial', 70), line('Keep this'), line('Caption')], 'partial Keep this Caption'));
+  base.lines[0].visualRegionId = 'v1'; base.lines[1].visualRegionId = 'v2';
+  base.lines[1].box.y = 100; base.lines[2].box.y = 200;
+  const crop = normalize(page([line('Complete sentence')], 'Complete sentence'));
+  const result = reconcileRegionOcr(base, [{ ocr: crop, x: 0, y: 0, visualRegionId: 'v1' }], 456);
+  assert.deepEqual(result.lines.map(row => row.text), ['Complete sentence', 'Keep this', 'Caption']);
+  assert.deepEqual(result.lines.map(row => row.segmentId), ['s1', 's2', 's3']);
+  assert.equal(result.elapsedMs, 456); assert.equal(result.truncated, false);
+  assert.equal(reconcileRegionOcr(base, [], 1, true).truncated, true);
+  assert.deepEqual(reconcileRegionOcr(base, [], 1).lines.map(row => row.text), base.lines.map(row => row.text));
+  assert.equal(reconcileRegionOcr(normalize({ text: 'No boxes available' }), [], 1).text, 'No boxes available');
+});
+
+test('region repair preserves stronger first-pass lines and unmatched text when a crop misses a row', () => {
+  const base = normalize(page([line("It's just", 95), line('cardpox.', 71, { x0: 12, y0: 70, x1: 180, y1: 100 }), line('last row', 65, { x0: 12, y0: 120, x1: 180, y1: 150 })]));
+  base.lines.forEach(row => row.visualRegionId = 'v1');
+  const crop = normalize(page([line("If's just", 87), line('cardbox.', 96, { x0: 12, y0: 70, x1: 180, y1: 100 })]));
+  const result = reconcileRegionOcr(base, [{ ocr: crop, x: 0, y: 0, visualRegionId: 'v1' }], 10);
+  assert.deepEqual(result.lines.map(row => row.text), ["It's just", 'cardbox.', 'last row']);
+});
+
+test('strong text uses the recovered paragraph so an interjection does not split its speech bubble', () => {
+  const rows = [line('Huh?', 96, { x0: 65, y0: 20, x1: 125, y1: 40 }), line("There's nothing", 70, { x0: 12, y0: 45, x1: 180, y1: 65 }), line('inside.', 90, { x0: 50, y0: 70, x1: 130, y1: 90 })];
+  const base = normalize(page(rows, "Huh? There's nothing inside.")); base.lines.forEach(row => row.visualRegionId = 'v1');
+  const crop = normalize(page(rows.map(row => ({ ...row, confidence: 86 })), "Huh? There's nothing inside."));
+  const result = reconcileRegionOcr(base, [{ ocr: crop, x: 0, y: 0, visualRegionId: 'v1' }], 10);
+  assert.equal(result.lines[0].confidence, .96);
+  assert.equal(new Set(result.lines.map(row => row.paragraphId)).size, 1);
+  assert.deepEqual(groupTextRegions(result).map(region => region.sourceText), ["Huh? There's nothing inside."]);
+});
+
+test('overlapping bubble row bands read left-to-right without interleaving wrapped lines', () => {
+  const base = normalize(page([line('right'), line('left'), line('lower left')], 'right left lower left'));
+  base.lines.forEach((row,index) => { row.visualRegionId = ['right','left','lower'][index]; row.box = { x: [400,20,100][index], y: [100,80,150][index], width: 90, height: 20 }; });
+  const regions = [{ id: 'left', box: { x: 10, y: 60, width: 200, height: 100 } }, { id: 'lower', box: { x: 90, y: 140, width: 200, height: 100 } }, { id: 'right', box: { x: 390, y: 90, width: 200, height: 120 } }];
+  const result = reconcileRegionOcr(base, [], 10, false, regions);
+  assert.deepEqual(result.lines.map(row => row.text), ['left', 'lower left', 'right']);
+});
 
 test('recovered crop boxes return to natural coordinates with unique IDs and retained uncertainty', () => {
   const a = normalize(page([line('Hello', 95, { x0: 10, y0: 12, x1: 60, y1: 32 })], 'Hello'));

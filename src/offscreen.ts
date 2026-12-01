@@ -3,7 +3,7 @@ import { errorMessage, isEnvelope, type Pair, type Progress, SAMPLE_TEXT } from 
 import { imageStore } from './image-store';
 import { assertDimensions, ImageAcquisitionError, inspectRaster } from './image-policy';
 import { languageSettings, ocrLanguage, type LanguageSettings } from './languages';
-import { normalizeOcr, mergeRecoveredOcr, OCR_LIMITS } from './ocr-result';
+import { normalizeOcr, reconcileRegionOcr, OCR_LIMITS } from './ocr-result';
 import type { OcrResult } from './ocr-result';
 import { TRANSLATION_LIMITS } from './translation-result';
 import { findLightRegions, visualRegionForLine, planLightRegionRecovery, lightRegionMask, applyLightRegionMask, LIGHT_REGION_LIMITS, type LightRegionMap } from './light-regions';
@@ -126,10 +126,10 @@ async function inspectImage(jobId: string, languages?: LanguageSettings) {
     } catch { /* Optional layout hints must not discard otherwise readable OCR. */ }
     finally { layoutCanvas.width = layoutCanvas.height = 1; }
     const layoutMs = Math.round(performance.now() - layoutStarted);
-    let result = normalizeOcr(data, image.width, image.height, languages, performance.now() - started);
+    let result = normalizeOcr(data, image.width, image.height, languages, performance.now() - started, layout ? box => visualRegionForLine(layout!, box) : undefined);
     let recoveryAttempts = 0, recoveredRegions = 0, recoveryMs = 0;
-    if (!result.text && layout?.regions.length) {
-      const recovering = performance.now(), plan = planLightRegionRecovery(layout);
+    if (layout?.regions.length) {
+      const recovering = performance.now(), plan = planLightRegionRecovery(layout, result.lines);
       const parts: Array<{ ocr: OcrResult; x: number; y: number; visualRegionId: string }> = [];
       await Promise.race([ocr.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK }), failed]);
       for (const { region, crop } of plan.selected) {
@@ -148,12 +148,7 @@ async function inspectImage(jobId: string, languages?: LanguageSettings) {
         } finally { recoveryCanvas.width = recoveryCanvas.height = 1; }
       }
       recoveredRegions = parts.length; recoveryMs = Math.round(performance.now() - recovering);
-      result = mergeRecoveredOcr(parts, image.width, image.height, languages, performance.now() - started, plan.skipped > 0);
-    } else if (layout) {
-      result.lines = result.lines.map(line => {
-        const visualRegionId = visualRegionForLine(layout!, line.box);
-        return visualRegionId ? { ...line, visualRegionId } : line;
-      });
+      result = reconcileRegionOcr(result, parts, performance.now() - started, plan.skipped > 0, layout.regions);
     }
     result.layout = { candidates: layout?.regions.length ?? 0, recoveryAttempts, recoveredRegions, layoutMs, recoveryMs };
     result.elapsedMs = Math.round(performance.now() - started);

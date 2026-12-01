@@ -60,13 +60,38 @@ test('downsampled masks map to bounded natural-resolution crop coordinates', () 
   assert.equal(crop.x, 72); assert.equal(crop.y, 112); assert.equal(crop.width, 336); assert.equal(crop.height, 216);
 });
 test('recovery plans cap candidate count, individual pixels and total work, then restore reading order', () => {
-  const source = image(800, 700);
-  for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) source.rect(25 + col * 250, 30 + row * 320, 180, 200, 255);
+  const source = image(800, 1000);
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+    source.rect(25 + col * 250, 30 + row * 320, 180, 200, 255);
+    source.rect(50 + col * 250, 60 + row * 320, 8, 20, 0);
+  }
   const map = source.analyze(), plan = planLightRegionRecovery(map);
-  assert.equal(plan.selected.length, LIGHT_REGION_LIMITS.maxRecoveryRegions); assert.equal(plan.skipped, 2);
+  assert.equal(plan.selected.length, LIGHT_REGION_LIMITS.maxRecoveryRegions); assert.equal(plan.skipped, 3);
   assert.ok(plan.pixels <= LIGHT_REGION_LIMITS.totalRecoveryPixels);
   assert.ok(plan.selected.every(item => item.crop.width * item.crop.height <= LIGHT_REGION_LIMITS.maxRecoveryPixels));
   assert.deepEqual(plan.selected.map(item => item.crop.y), plan.selected.map(item => item.crop.y).toSorted((a, b) => a - b));
-  const huge = findLightRegions(source.pixels, source.width, source.height, 8000, 7000);
+  const huge = findLightRegions(source.pixels, source.width, source.height, 8000, 10000);
   assert.equal(planLightRegionRecovery(huge).selected.length, 0, 'Oversized recovery crops are skipped before allocation.');
+});
+
+test('recovery skips blank patches and confident complete text but retries uncovered ink and uncertain lines', () => {
+  const source = image(); source.rect(20, 20, 100, 90, 255);
+  assert.equal(planLightRegionRecovery(source.analyze()).selected.length, 0);
+  source.rect(35, 35, 10, 16, 0); source.rect(35, 70, 10, 16, 0);
+  const map = source.analyze(), visualRegionId = map.regions[0].id;
+  const top = { visualRegionId, confidence: .95, lowConfidence: false, box: { x: 30, y: 30, width: 60, height: 25 } };
+  const bottom = { visualRegionId, confidence: .95, lowConfidence: false, box: { x: 30, y: 65, width: 60, height: 25 } };
+  assert.equal(planLightRegionRecovery(map, [top]).selected.length, 1, 'A nonempty page can still be missing an entire line.');
+  assert.equal(planLightRegionRecovery(map, [top, bottom]).selected.length, 0);
+  assert.equal(planLightRegionRecovery(map, [top, { ...bottom, confidence: .71 }]).selected.length, 1, 'Middling confidence also merits a bounded retry.');
+  assert.equal(planLightRegionRecovery(map, [top, { ...bottom, lowConfidence: true }]).selected.length, 1);
+  assert.equal(visualRegionForLine(map, { x: 35, y: 35, width: 10, height: 16 }), visualRegionId, 'Enclosed ink-only glyphs retain bubble membership.');
+});
+
+test('speech tails can occupy a sparse rectangle while thin artwork still provides no region', () => {
+  const bubble = image(); bubble.rect(20, 20, 80, 30, 255); bubble.rect(55, 50, 8, 34, 255);
+  bubble.rect(35, 28, 8, 12, 0);
+  assert.equal(bubble.analyze().regions.length, 1);
+  const sliver = image(); sliver.rect(20, 20, 80, 25, 255); sliver.rect(55, 45, 8, 45, 255);
+  assert.equal(sliver.analyze().regions.length, 0);
 });

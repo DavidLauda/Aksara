@@ -6,6 +6,17 @@ const root = new URL('../benchmarks/', import.meta.url);
 await mkdir(new URL('fixtures/', root), { recursive: true });
 const region = (id, text, box, referenceTranslation) => ({ id, text, box, referenceTranslation });
 const real = [
+  { id: 'real-full-page', file: '../tests/fixtures/comic-full.png', kind: 'real', tags: ['full-page', 'missing-text', 'cross-panel-lines'],
+    regions: [
+      region('package', 'We got this mysterious package.', { x: 190, y: 70, width: 170, height: 105 }, 'Kami mendapat paket misterius ini.'),
+      region('strange', 'How strange.', { x: 475, y: 80, width: 180, height: 65 }, 'Aneh sekali.'),
+      region('empty', "Huh? There's nothing inside.", { x: 30, y: 440, width: 220, height: 100 }, 'Hah? Tidak ada apa-apa di dalamnya.'),
+      region('box', "It's just an empty cardbox.", { x: 200, y: 550, width: 140, height: 110 }, 'Ini hanya kotak kardus kosong.'),
+      region('mine', "Oh, that's mine!", { x: 550, y: 480, width: 155, height: 100 }, 'Oh, itu milikku!'),
+      region('title', 'War and Peas', { x: 255, y: 830, width: 255, height: 45 }, 'War and Peas'),
+    ],
+    provenance: 'Same War and Peas comic as the user regression crops; public original https://warandpeas.com/2025/01/19/mysterious-box/ (768x891 JPEG losslessly converted to PNG). Development-only; no redistribution rights inferred.',
+    reviewNotes: 'Full-page regression from the same comic, not a new independent quality sample. Keep five dialogue bubbles separate; title is a proper name. Preserve the original spelling cardbox.' },
   { id: 'real-package', file: '../tests/fixtures/comic-context.png', kind: 'real', tags: ['wrapped-sentence', 'literal-context'],
     regions: [region('package', 'We got this mysterious package.', { x: 170, y: 45, width: 185, height: 115 }, 'Kami mendapat paket misterius ini.')],
     reviewNotes: 'Got refers to receiving a package, not encouragement. Kami/kita depends on the audience; both can be valid.' },
@@ -28,7 +39,7 @@ const cases = [];
 for (const item of real) {
   const bytes = await readFile(new URL(item.file, root)), { width, height } = await sharp(bytes).metadata();
   cases.push({ ...item, sourceLanguage: 'eng_Latn', targetLanguage: 'ind_Latn', width, height,
-    provenance: 'User-supplied War and Peas screenshot; development-only crop. No redistribution rights inferred.', sha256: createHash('sha256').update(bytes).digest('hex') });
+    provenance: item.provenance ?? 'User-supplied War and Peas screenshot; development-only crop. No redistribution rights inferred.', sha256: createHash('sha256').update(bytes).digest('hex') });
 }
 for (const item of synthetic) {
   const width = 960, height = 560, fontSize = item.fontSize ?? 44, regions = [];
@@ -47,5 +58,5 @@ for (const item of synthetic) {
     provenance: 'Aksara-authored controlled SVG text/bubble layout, rasterized with Sharp and local Arial. No real comic artwork.',
     reviewNotes: item.reviewNotes ?? 'Reference is an authored meaning guide; equivalent translations are valid.' });
 }
-await writeFile(new URL('corpus.json', root), JSON.stringify({ schemaVersion: 1, id: 'aksara-starter-v1', description: 'Two real panels and eight controlled layout cases. Not a representative real-comic evaluation set.', cases }, null, 2) + '\n');
+await writeFile(new URL('corpus.json', root), JSON.stringify({ schemaVersion: 1, id: 'aksara-starter-v2', description: 'Three views of the same real comic and eight controlled layout cases. Not a representative real-comic evaluation set.', cases }, null, 2) + '\n');
 console.log(`Prepared ${cases.length} annotated cases (${real.length} real, ${synthetic.length} synthetic).`);

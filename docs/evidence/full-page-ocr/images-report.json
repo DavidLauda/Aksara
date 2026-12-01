@@ -1,0 +1,1374 @@
+{
+  "generatedAt": "2026-11-11T15:17:04.768Z",
+  "phase": 3,
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "name": "visible eligible images, tiny exclusion, no automatic acquisition",
+      "ok": true,
+      "elapsedMs": 660,
+      "eligibleControls": 1,
+      "automaticImageFetches": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "synthetic page clicks cannot start image acquisition",
+      "ok": true,
+      "elapsedMs": 163,
+      "syntheticAcquisitions": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "page content cannot start diagnostics or manage the model cache",
+      "ok": true,
+      "elapsedMs": 7,
+      "rejectedOperations": 4,
+      "modelNetworking": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "keyboard Enter recognizes same-origin image with natural-coordinate boxes",
+      "ok": true,
+      "elapsedMs": 1421,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "input": "keyboard Enter",
+      "result": {
+        "animated": false,
+        "byteLength": 8896,
+        "context": "offscreen",
+        "height": 280,
+        "mimeType": "image/png",
+        "ocr": {
+          "confidence": 0.96,
+          "elapsedMs": 919,
+          "imageHeight": 280,
+          "imageWidth": 640,
+          "layout": {
+            "candidates": 0,
+            "layoutMs": 53,
+            "recoveredRegions": 0,
+            "recoveryAttempts": 0,
+            "recoveryMs": 0
+          },
+          "lines": [
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 40,
+                "width": 255,
+                "x": 44,
+                "y": 115
+              },
+              "confidence": 0.96,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s1",
+              "text": "Open the door."
+            }
+          ],
+          "lowConfidence": false,
+          "sourceLanguage": "eng_Latn",
+          "targetLanguage": "ind_Latn",
+          "text": "Open the door.",
+          "truncated": false
+        },
+        "sha256": "92869811333f608d2532511263e43f049d9318e7f5490087f136913a121c3c4d",
+        "translationError": {
+          "code": "MODEL_NOT_READY",
+          "userMessage": "Text recognized. Open Aksara → Setup and download the translation model, then click Translate again."
+        },
+        "width": 640
+      },
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "late image insertion and reinjection stay idempotent",
+      "ok": true,
+      "elapsedMs": 960,
+      "eligibleControls": 2,
+      "roots": 1,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "granted CDN image succeeds without page CORS",
+      "ok": true,
+      "elapsedMs": 845,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "requestCount": 2,
+      "acquisitionReferrer": null,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "missing CDN grant produces an actionable popup request",
+      "ok": true,
+      "elapsedMs": 1428,
+      "statuses": [
+        "Allow image access to denied.aksara-fixture.net in Aksara Settings, then click Translate again.",
+        ""
+      ],
+      "popupPermissionHost": "http://denied.aksara-fixture.net",
+      "backgroundFetches": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "data image uses bounded inline transfer and decoder",
+      "ok": true,
+      "elapsedMs": 919,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "inlineBytes": 12060,
+      "imageHostRequests": 0,
+      "offline": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "blob image uses bounded inline transfer and decoder",
+      "ok": true,
+      "elapsedMs": 2244,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "inlineBytes": 403437,
+      "imageHostRequests": 0,
+      "offline": false,
+      "lowConfidence": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "explicit cancellation releases the acquisition slot",
+      "ok": true,
+      "elapsedMs": 997,
+      "statuses": [
+        "Translation cancelled.",
+        ""
+      ],
+      "subsequentImagePrepared": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "strict page CSP still permits isolated controls and packaged OCR",
+      "ok": true,
+      "elapsedMs": 879,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "pageScriptConnectAndWorkerPolicy": "none",
+      "ocr": "real bundled Tesseract",
+      "inference": "model absent; recognized text preserved",
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "two tabs share the job gate and only the owning port can cancel",
+      "ok": true,
+      "elapsedMs": 3320,
+      "statuses": [
+        "Another Aksara job is running. Finish or cancel it, then retry.",
+        ""
+      ],
+      "busyResponses": [
+        {
+          "ok": false,
+          "error": "BUSY: An Aksara job is already running."
+        },
+        {
+          "ok": false,
+          "error": "BUSY: Finish or cancel the current Aksara job, then retry."
+        }
+      ],
+      "foreignCancellationIgnored": true,
+      "secondTabRetrySucceeded": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "cross-document navigation cancels the old read and permits the new document",
+      "ok": true,
+      "elapsedMs": 1148,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "oldDocumentResultDiscarded": true,
+      "newDocumentSucceeded": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "image redirect is rejected without following its private destination",
+      "ok": true,
+      "elapsedMs": 201,
+      "statuses": [
+        "Aksara could not fetch this image. Redirected or protected images are not supported yet.",
+        ""
+      ],
+      "redirectedDestinationRequests": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "image body without Content-Length is bounded to eight MiB",
+      "ok": true,
+      "elapsedMs": 216,
+      "statuses": [
+        "This image is larger than the 8 MB limit.",
+        ""
+      ],
+      "responseBytes": 8388609,
+      "contentLength": null,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "source replacement discards the pending result",
+      "ok": true,
+      "elapsedMs": 1082,
+      "statuses": [
+        "Text recognized · English",
+        ""
+      ],
+      "staleResultDiscarded": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "unsupported SVG fails with a format explanation",
+      "ok": true,
+      "elapsedMs": 200,
+      "statuses": [
+        "Use a PNG, JPEG, GIF, or WebP image.",
+        ""
+      ],
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "oversized raster header is rejected before decoding",
+      "ok": true,
+      "elapsedMs": 203,
+      "statuses": [
+        "The image exceeds the 16 megapixel or 8192 pixel dimension limit.",
+        ""
+      ],
+      "fixture": "A valid displayed PNG; acquisition response changes IHDR dimensions to 20,000 × 20,000.",
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "language controls save and restore Indonesian source and French target",
+      "ok": true,
+      "elapsedMs": 896,
+      "sourceLanguage": "ind_Latn",
+      "targetLanguage": "fra_Latn",
+      "restoredOnReopen": true,
+      "axeViolations": 0,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "Indonesian multiline image returns natural-coordinate boxes and selected target",
+      "ok": true,
+      "elapsedMs": 1510,
+      "statuses": [
+        "Text recognized · Indonesian",
+        ""
+      ],
+      "result": {
+        "animated": false,
+        "byteLength": 17700,
+        "context": "offscreen",
+        "height": 480,
+        "mimeType": "image/png",
+        "ocr": {
+          "confidence": 0.95,
+          "elapsedMs": 463,
+          "imageHeight": 480,
+          "imageWidth": 1200,
+          "layout": {
+            "candidates": 0,
+            "layoutMs": 29,
+            "recoveredRegions": 0,
+            "recoveryAttempts": 0,
+            "recoveryMs": 0
+          },
+          "lines": [
+            {
+              "blockId": "b1",
+              "box": {
+                "height": 59,
+                "width": 413,
+                "x": 65,
+                "y": 114
+              },
+              "confidence": 0.96,
+              "lowConfidence": false,
+              "paragraphId": "b1p1",
+              "segmentId": "s1",
+              "text": "Buka pintunya."
+            },
+            {
+              "blockId": "b2",
+              "box": {
+                "height": 60,
+                "width": 383,
+                "x": 63,
+                "y": 253
+              },
+              "confidence": 0.96,
+              "lowConfidence": false,
+              "paragraphId": "b2p1",
+              "segmentId": "s2",
+              "text": "Selamat pagi."
+            }
+          ],
+          "lowConfidence": false,
+          "sourceLanguage": "ind_Latn",
+          "targetLanguage": "fra_Latn",
+          "text": "Buka pintunya.\n\nSelamat pagi.",
+          "truncated": false
+        },
+        "sha256": "ccf9ffc0512d35acbad87b7aefc3e589f7312d2854b0ac88be23b39223c9b791",
+        "translationError": {
+          "code": "MODEL_NOT_READY",
+          "userMessage": "Text recognized. Open Aksara → Setup and download the translation model, then click Translate again."
+        },
+        "width": 1200
+      },
+      "offlineInlineRetry": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "blank image explains empty OCR and permits retry",
+      "ok": true,
+      "elapsedMs": 576,
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "code": "NO_TEXT_FOUND",
+      "focusRestored": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "region recovery does not fabricate words from empty speech bubble (eng_Latn)",
+      "ok": true,
+      "elapsedMs": 673,
+      "source": "/blank-bubble.png",
+      "sourceLanguage": "eng_Latn",
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "fabricatedText": false,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "region recovery does not fabricate words from simple face artwork (eng_Latn)",
+      "ok": true,
+      "elapsedMs": 815,
+      "source": "/face.png",
+      "sourceLanguage": "eng_Latn",
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "fabricatedText": false,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "region recovery does not fabricate words from empty speech bubble (ind_Latn)",
+      "ok": true,
+      "elapsedMs": 589,
+      "source": "/blank-bubble.png",
+      "sourceLanguage": "ind_Latn",
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "fabricatedText": false,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "region recovery does not fabricate words from simple face artwork (ind_Latn)",
+      "ok": true,
+      "elapsedMs": 687,
+      "source": "/face.png",
+      "sourceLanguage": "ind_Latn",
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "fabricatedText": false,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "cancelling OCR initialization closes its host and allows a successful retry",
+      "ok": true,
+      "elapsedMs": 913,
+      "statuses": [
+        "Translation cancelled.",
+        ""
+      ],
+      "offscreenHostClosed": true,
+      "retrySucceeded": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "service-worker interruption reclaims orphaned OCR and accepts a retry",
+      "ok": true,
+      "elapsedMs": 6407,
+      "statuses": [
+        "Image preparation was interrupted. Click Translate to retry.",
+        ""
+      ],
+      "orphanReclaimed": true,
+      "retrySucceeded": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "English OCR layout and accessibility at narrow, tablet and desktop widths",
+      "ok": true,
+      "elapsedMs": 2667,
+      "viewports": [
+        {
+          "viewport": "375x812",
+          "violations": [],
+          "screenshot": "ocr-375.png"
+        },
+        {
+          "viewport": "768x900",
+          "violations": [],
+          "screenshot": "ocr-768.png"
+        },
+        {
+          "viewport": "1440x900",
+          "violations": [],
+          "screenshot": "ocr-1440.png"
+        }
+      ],
+      "reducedMotion": true,
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "responsive currentSrc replacement clears completed OCR text",
+      "ok": true,
+      "elapsedMs": 725,
+      "staleTextRemoved": true,
+      "statuses": [
+        "No text found. Check the image language in Aksara’s popup or try a sharper image.",
+        ""
+      ],
+      "stagedImagesRemaining": 0
+    },
+    {
+      "name": "extension reload interrupts a read and permits controls to be enabled again",
+      "ok": true,
+      "elapsedMs": 7688,
+      "statuses": [
+        "Image preparation was interrupted. Click Translate to retry.",
+        ""
+      ],
+      "controlsReenabled": true,
+      "retrySucceeded": true,
+      "reloadMethod": "Extensions.loadUnpacked on the same test path",
+      "stagedImagesRemaining": 0
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 1,
+      "at": 1794410226702,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/same-origin.png",
+      "count": 1,
+      "at": 1794410226712,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fsame-origin.png&tiny=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/tiny.png",
+      "count": 1,
+      "at": 1794410226713,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fsame-origin.png&tiny=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 1,
+      "at": 1794410226755,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fsame-origin.png&tiny=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/same-origin.png",
+      "count": 2,
+      "at": 1794410227558,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/late.png",
+      "count": 1,
+      "at": 1794410228947,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fsame-origin.png&tiny=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/late.png",
+      "count": 2,
+      "at": 1794410229146,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 2,
+      "at": 1794410229917,
+      "referrer": null
+    },
+    {
+      "origin": "http://cdn.aksara-fixture.net",
+      "path": "/cdn.png",
+      "count": 1,
+      "at": 1794410229928,
+      "referrer": "http://page.aksara-fixture.net/"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 2,
+      "at": 1794410229955,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=http%3A%2F%2Fcdn.aksara-fixture.net%2Fcdn.png"
+    },
+    {
+      "origin": "http://cdn.aksara-fixture.net",
+      "path": "/cdn.png",
+      "count": 2,
+      "at": 1794410230047,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 3,
+      "at": 1794410230758,
+      "referrer": null
+    },
+    {
+      "origin": "http://denied.aksara-fixture.net",
+      "path": "/denied.png",
+      "count": 1,
+      "at": 1794410230767,
+      "referrer": "http://page.aksara-fixture.net/"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 3,
+      "at": 1794410230779,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=http%3A%2F%2Fdenied.aksara-fixture.net%2Fdenied.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 4,
+      "at": 1794410232189,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/inline-data-placeholder.png",
+      "count": 1,
+      "at": 1794410232200,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Finline-data-placeholder.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 4,
+      "at": 1794410232214,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Finline-data-placeholder.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 5,
+      "at": 1794410233105,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/inline-blob-placeholder.png",
+      "count": 1,
+      "at": 1794410233115,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Finline-blob-placeholder.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 5,
+      "at": 1794410233144,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Finline-blob-placeholder.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 6,
+      "at": 1794410235351,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-cancel.png",
+      "count": 1,
+      "at": 1794410235363,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 6,
+      "at": 1794410235378,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-cancel.png",
+      "count": 2,
+      "at": 1794410235468,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 7,
+      "at": 1794410235574,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-cancel.png",
+      "count": 1,
+      "at": 1794410235582,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fafter-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 7,
+      "at": 1794410235595,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fafter-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-cancel.png",
+      "count": 2,
+      "at": 1794410235690,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 8,
+      "at": 1794410236345,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/csp.png",
+      "count": 1,
+      "at": 1794410236356,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fcsp.png&csp=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 8,
+      "at": 1794410236387,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fcsp.png&csp=1"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/csp.png",
+      "count": 2,
+      "at": 1794410236474,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 9,
+      "at": 1794410237226,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-multitab.png",
+      "count": 1,
+      "at": 1794410237236,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-multitab.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 9,
+      "at": 1794410237249,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-multitab.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-multitab.png",
+      "count": 2,
+      "at": 1794410237339,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 10,
+      "at": 1794410237480,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/multitab-second.png",
+      "count": 1,
+      "at": 1794410237491,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fmultitab-second.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 10,
+      "at": 1794410237524,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fmultitab-second.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/multitab-second.png",
+      "count": 2,
+      "at": 1794410239819,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 11,
+      "at": 1794410240548,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-navigation.png",
+      "count": 1,
+      "at": 1794410240557,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-navigation.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 11,
+      "at": 1794410240573,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-navigation.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-navigation.png",
+      "count": 2,
+      "at": 1794410240711,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 12,
+      "at": 1794410240783,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-navigation.png",
+      "count": 1,
+      "at": 1794410240792,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fafter-navigation.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 12,
+      "at": 1794410240807,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fafter-navigation.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-navigation.png",
+      "count": 2,
+      "at": 1794410240965,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 13,
+      "at": 1794410241691,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/redirect-on-read.png",
+      "count": 1,
+      "at": 1794410241702,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fredirect-on-read.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 13,
+      "at": 1794410241728,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fredirect-on-read.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/redirect-on-read.png",
+      "count": 2,
+      "at": 1794410241868,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 14,
+      "at": 1794410241892,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/large-stream.png",
+      "count": 1,
+      "at": 1794410241902,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Flarge-stream.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 14,
+      "at": 1794410241916,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Flarge-stream.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/large-stream.png",
+      "count": 2,
+      "at": 1794410242023,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 15,
+      "at": 1794410242109,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-replace.png",
+      "count": 1,
+      "at": 1794410242119,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-replace.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 15,
+      "at": 1794410242144,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-replace.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/slow-replace.png",
+      "count": 2,
+      "at": 1794410242279,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/replacement.png",
+      "count": 1,
+      "at": 1794410242288,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fslow-replace.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/replacement.png",
+      "count": 2,
+      "at": 1794410242545,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 16,
+      "at": 1794410243192,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/unsupported.svg",
+      "count": 1,
+      "at": 1794410243201,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Funsupported.svg"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 16,
+      "at": 1794410243229,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Funsupported.svg"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/unsupported.svg",
+      "count": 2,
+      "at": 1794410243373,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 17,
+      "at": 1794410243391,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/oversized-header.png",
+      "count": 1,
+      "at": 1794410243400,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Foversized-header.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 17,
+      "at": 1794410243414,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Foversized-header.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/oversized-header.png",
+      "count": 2,
+      "at": 1794410243573,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 18,
+      "at": 1794410244526,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ind.png",
+      "count": 1,
+      "at": 1794410244536,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Find.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 18,
+      "at": 1794410244551,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Find.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ind.png",
+      "count": 2,
+      "at": 1794410244679,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 19,
+      "at": 1794410246032,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank.png",
+      "count": 1,
+      "at": 1794410246042,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 19,
+      "at": 1794410246057,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank.png",
+      "count": 2,
+      "at": 1794410246162,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 20,
+      "at": 1794410246611,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank-bubble.png",
+      "count": 1,
+      "at": 1794410246620,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank-bubble.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 20,
+      "at": 1794410246635,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank-bubble.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank-bubble.png",
+      "count": 2,
+      "at": 1794410246729,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 21,
+      "at": 1794410247285,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/face.png",
+      "count": 1,
+      "at": 1794410247293,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fface.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 21,
+      "at": 1794410247307,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fface.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/face.png",
+      "count": 2,
+      "at": 1794410247402,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 22,
+      "at": 1794410248100,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank-bubble.png",
+      "count": 3,
+      "at": 1794410248110,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank-bubble.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 22,
+      "at": 1794410248123,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fblank-bubble.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank-bubble.png",
+      "count": 4,
+      "at": 1794410248225,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 23,
+      "at": 1794410248692,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/face.png",
+      "count": 3,
+      "at": 1794410248701,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fface.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 23,
+      "at": 1794410248719,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fface.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/face.png",
+      "count": 4,
+      "at": 1794410248833,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 24,
+      "at": 1794410249379,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-cancel.png",
+      "count": 1,
+      "at": 1794410249389,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 24,
+      "at": 1794410249403,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-cancel.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-cancel.png",
+      "count": 2,
+      "at": 1794410249547,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-cancel.png",
+      "count": 3,
+      "at": 1794410249710,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 25,
+      "at": 1794410250293,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-interrupted.png",
+      "count": 1,
+      "at": 1794410250304,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-interrupted.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 25,
+      "at": 1794410250338,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-interrupted.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-interrupted.png",
+      "count": 2,
+      "at": 1794410250457,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-interrupted.png",
+      "count": 3,
+      "at": 1794410250658,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 26,
+      "at": 1794410256701,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/responsive.png",
+      "count": 1,
+      "at": 1794410256710,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fresponsive.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 26,
+      "at": 1794410256724,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fresponsive.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/responsive.png",
+      "count": 2,
+      "at": 1794410256887,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank.png",
+      "count": 3,
+      "at": 1794410259379,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fresponsive.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/blank.png",
+      "count": 4,
+      "at": 1794410259472,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/responsive.png",
+      "count": 3,
+      "at": 1794410260100,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Fresponsive.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/fixture",
+      "count": 27,
+      "at": 1794410260111,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-interrupted.png",
+      "count": 4,
+      "at": 1794410260120,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-interrupted.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/favicon.ico",
+      "count": 27,
+      "at": 1794410260133,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-interrupted.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/ocr-interrupted.png",
+      "count": 5,
+      "at": 1794410260296,
+      "referrer": null
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-extension-reload.png",
+      "count": 1,
+      "at": 1794410260712,
+      "referrer": "http://page.aksara-fixture.net/fixture?image=%2Focr-interrupted.png"
+    },
+    {
+      "origin": "http://page.aksara-fixture.net",
+      "path": "/after-extension-reload.png",
+      "count": 2,
+      "at": 1794410265758,
+      "referrer": null
+    }
+  ],
+  "ok": true,
+  "popupAxe": {
+    "violations": []
+  },
+  "interruptionTargets": {
+    "targets": [
+      {
+        "targetId": "FC792DE7DBD574E9EAA759810024FDC2",
+        "type": "service_worker",
+        "title": "Service Worker chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "url": "chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "attached": true,
+        "canAccessOpener": false,
+        "browserContextId": "CB3AD69C4A52DA268D6B1DC2FB15EFF5"
+      },
+      {
+        "targetId": "D569022E9B475361BD8E93E9722AB3D0",
+        "type": "service_worker",
+        "title": "Service Worker chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "url": "chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "attached": true,
+        "canAccessOpener": false,
+        "browserContextId": "CB3AD69C4A52DA268D6B1DC2FB15EFF5"
+      }
+    ],
+    "versions": [
+      {
+        "versionId": "0",
+        "registrationId": "0",
+        "scriptURL": "chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "runningStatus": "running",
+        "status": "redundant",
+        "scriptLastModified": 1794409842,
+        "scriptResponseTime": 0,
+        "controlledClients": [],
+        "targetId": "FC792DE7DBD574E9EAA759810024FDC2"
+      },
+      {
+        "versionId": "1",
+        "registrationId": "1",
+        "scriptURL": "chrome-extension://fpnejeggiohoolfcdajkafipcpcpmano/background.js",
+        "runningStatus": "running",
+        "status": "activated",
+        "scriptLastModified": 1794409842,
+        "scriptResponseTime": 0,
+        "controlledClients": [],
+        "targetId": "D569022E9B475361BD8E93E9722AB3D0"
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "viewport": "375x812",
+      "violations": [],
+      "screenshot": "ocr-375.png"
+    },
+    {
+      "viewport": "768x900",
+      "violations": [],
+      "screenshot": "ocr-768.png"
+    },
+    {
+      "viewport": "1440x900",
+      "violations": [],
+      "screenshot": "ocr-1440.png"
+    }
+  ],
+  "fixturePerformance": {
+    "lcpMs": 48,
+    "cumulativeLayoutShift": 0.003069674302698138,
+    "maxEventTimingMs": null,
+    "eventTimingSupported": true,
+    "note": "Local fixture measurements; maximum Event Timing is an interaction proxy, not field INP. Null means no qualifying timing entry was observed."
+  }
+}
