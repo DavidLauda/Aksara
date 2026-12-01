@@ -1,0 +1,17 @@
+{
+  "disabledRepeatRun": "2026-12-01T15-27-40-444Z",
+  "candidateRun": "2026-12-01T15-24-40-493Z",
+  "finalRun": "2026-12-01T15-30-01-792Z",
+  "disabledPackageWarmInferenceMs": [
+    13602,
+    12983
+  ],
+  "optimizedPackageWarmInferenceMs": [
+    5157,
+    5161
+  ],
+  "disabledMedianMs": 13292.5,
+  "optimizedMedianMs": 5159,
+  "medianReductionFraction": 0.611886402106451,
+  "note": "Candidate (version label 0.8.2) used all optimizations, then the disabled 0.8.2 baseline was repeated twice, then final 0.8.3 used all. One Windows/NVIDIA device; not a universal performance guarantee."
+}

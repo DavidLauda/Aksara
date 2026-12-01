@@ -1,0 +1,375 @@
+{
+  "generatedAt": "2026-12-01T15:36:55.257Z",
+  "phase": 4,
+  "browser": "156.0.8078.4",
+  "hardware": {
+    "platform": "win32",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+    "totalMemoryBytes": 16477155328
+  },
+  "cases": [
+    {
+      "name": "existing pinned q8 assets pass full SHA-256 verification",
+      "ok": true,
+      "elapsedMs": 2511,
+      "model": {
+        "ready": true,
+        "cachedBytes": 911962632,
+        "totalBytes": 911962632,
+        "missingBytes": 0,
+        "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+        "modelId": "Xenova/nllb-200-distilled-600M",
+        "dtype": "q8",
+        "cache": "aksara-nllb-261c31d1a5732c67cdd16d80e8d6088507c7ccea-q8"
+      },
+      "job": {
+        "id": "e6138308-3917-4e75-bc76-d0acf402569c",
+        "operation": "VERIFY_MODEL",
+        "state": "done",
+        "progress": {
+          "stage": "done",
+          "fraction": 1
+        },
+        "startedAt": 1796139418237
+      }
+    },
+    {
+      "name": "cold English-to-Indonesian page translation returns matching OCR coordinates",
+      "ok": true,
+      "elapsedMs": 14541,
+      "result": {
+        "cold": true,
+        "elapsedMs": 13562,
+        "inferenceCalls": 1,
+        "model": "Xenova/nllb-200-distilled-600M",
+        "partial": false,
+        "sameLanguage": false,
+        "segments": [
+          {
+            "box": {
+              "height": 57,
+              "width": 402,
+              "x": 58,
+              "y": 130
+            },
+            "lowConfidence": false,
+            "segmentId": "s1",
+            "sourceText": "Open the door.",
+            "translatedText": "Buka pintunya."
+          }
+        ],
+        "skippedSegments": 0,
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "ind_Latn",
+        "text": "Buka pintunya.",
+        "timing": {
+          "inferenceMs": 4645,
+          "loadMs": 7154,
+          "verifyMs": 1744
+        }
+      },
+      "ocr": {
+        "confidence": 0.95,
+        "elapsedMs": 586,
+        "imageHeight": 300,
+        "imageWidth": 900,
+        "layout": {
+          "candidates": 0,
+          "layoutMs": 28,
+          "recoveredRegions": 0,
+          "recoveryAttempts": 0,
+          "recoveryMs": 0
+        },
+        "lines": [
+          {
+            "blockId": "b1",
+            "box": {
+              "height": 57,
+              "width": 402,
+              "x": 58,
+              "y": 130
+            },
+            "confidence": 0.96,
+            "lowConfidence": false,
+            "paragraphId": "b1p1",
+            "segmentId": "s1",
+            "text": "Open the door."
+          }
+        ],
+        "lowConfidence": false,
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "ind_Latn",
+        "text": "Open the door.",
+        "truncated": false
+      }
+    },
+    {
+      "name": "warm page translation reuses one model worker",
+      "ok": true,
+      "elapsedMs": 5180,
+      "result": {
+        "cold": false,
+        "elapsedMs": 3834,
+        "inferenceCalls": 1,
+        "model": "Xenova/nllb-200-distilled-600M",
+        "partial": false,
+        "sameLanguage": false,
+        "segments": [
+          {
+            "box": {
+              "height": 57,
+              "width": 402,
+              "x": 58,
+              "y": 130
+            },
+            "lowConfidence": false,
+            "segmentId": "s1",
+            "sourceText": "Open the door.",
+            "translatedText": "Buka pintunya."
+          }
+        ],
+        "skippedSegments": 0,
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "ind_Latn",
+        "text": "Buka pintunya.",
+        "timing": {
+          "inferenceMs": 3816,
+          "loadMs": 0,
+          "verifyMs": 0
+        }
+      }
+    },
+    {
+      "name": "Indonesian-to-English uses captured source and target",
+      "ok": true,
+      "elapsedMs": 4694,
+      "result": {
+        "cold": false,
+        "elapsedMs": 3839,
+        "inferenceCalls": 1,
+        "model": "Xenova/nllb-200-distilled-600M",
+        "partial": false,
+        "sameLanguage": false,
+        "segments": [
+          {
+            "box": {
+              "height": 57,
+              "width": 400,
+              "x": 60,
+              "y": 131
+            },
+            "lowConfidence": false,
+            "segmentId": "s1",
+            "sourceText": "Buka pintunya.",
+            "translatedText": "Open the door."
+          }
+        ],
+        "skippedSegments": 0,
+        "sourceLanguage": "ind_Latn",
+        "targetLanguage": "eng_Latn",
+        "text": "Open the door.",
+        "timing": {
+          "inferenceMs": 3824,
+          "loadMs": 0,
+          "verifyMs": 0
+        }
+      },
+      "ocr": {
+        "confidence": 0.95,
+        "elapsedMs": 469,
+        "imageHeight": 300,
+        "imageWidth": 900,
+        "layout": {
+          "candidates": 0,
+          "layoutMs": 62,
+          "recoveredRegions": 0,
+          "recoveryAttempts": 0,
+          "recoveryMs": 0
+        },
+        "lines": [
+          {
+            "blockId": "b1",
+            "box": {
+              "height": 57,
+              "width": 400,
+              "x": 60,
+              "y": 131
+            },
+            "confidence": 0.96,
+            "lowConfidence": false,
+            "paragraphId": "b1p1",
+            "segmentId": "s1",
+            "text": "Buka pintunya."
+          }
+        ],
+        "lowConfidence": false,
+        "sourceLanguage": "ind_Latn",
+        "targetLanguage": "eng_Latn",
+        "text": "Buka pintunya.",
+        "truncated": false
+      }
+    },
+    {
+      "name": "English-to-French translates with the same cached model",
+      "ok": true,
+      "elapsedMs": 6255,
+      "result": {
+        "cold": false,
+        "elapsedMs": 5169,
+        "inferenceCalls": 1,
+        "model": "Xenova/nllb-200-distilled-600M",
+        "partial": false,
+        "sameLanguage": false,
+        "segments": [
+          {
+            "box": {
+              "height": 57,
+              "width": 402,
+              "x": 58,
+              "y": 130
+            },
+            "lowConfidence": false,
+            "segmentId": "s1",
+            "sourceText": "Open the door.",
+            "translatedText": "Ouvrez la porte."
+          }
+        ],
+        "skippedSegments": 0,
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "fra_Latn",
+        "text": "Ouvrez la porte.",
+        "timing": {
+          "inferenceMs": 5150,
+          "loadMs": 0,
+          "verifyMs": 0
+        }
+      }
+    },
+    {
+      "name": "cold local translation works offline after the worker is released",
+      "ok": true,
+      "elapsedMs": 14778,
+      "result": {
+        "cold": true,
+        "elapsedMs": 13382,
+        "inferenceCalls": 1,
+        "model": "Xenova/nllb-200-distilled-600M",
+        "partial": false,
+        "sameLanguage": false,
+        "segments": [
+          {
+            "box": {
+              "height": 57,
+              "width": 402,
+              "x": 58,
+              "y": 130
+            },
+            "lowConfidence": false,
+            "segmentId": "s1",
+            "sourceText": "Open the door.",
+            "translatedText": "Buka pintunya."
+          }
+        ],
+        "skippedSegments": 0,
+        "sourceLanguage": "eng_Latn",
+        "targetLanguage": "ind_Latn",
+        "text": "Buka pintunya.",
+        "timing": {
+          "inferenceMs": 4670,
+          "loadMs": 6588,
+          "verifyMs": 2093
+        }
+      },
+      "offline": true
+    },
+    {
+      "name": "cancelling model initialization closes the host and permits retry",
+      "ok": true,
+      "elapsedMs": 15086,
+      "hostClosed": true,
+      "cachedWeightsRetained": true,
+      "busy": "BUSY: An Aksara job is already running.",
+      "deleteWhileBusy": "BUSY: Finish or cancel the current Aksara job, then retry.",
+      "retrySucceeded": true
+    },
+    {
+      "name": "actual service-worker restart reclaims orphaned translation and permits retry",
+      "ok": true,
+      "elapsedMs": 15576,
+      "closedBackgroundTargets": 1,
+      "orphanReclaimed": true,
+      "retrySucceeded": true
+    },
+    {
+      "name": "translation preview fits three widths and has no automated accessibility violations",
+      "ok": true,
+      "elapsedMs": 11821,
+      "viewports": [
+        {
+          "width": 375,
+          "height": 812,
+          "violations": [],
+          "screenshot": "translation-375.png"
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "violations": [],
+          "screenshot": "translation-768.png"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "violations": [],
+          "screenshot": "translation-1440.png"
+        }
+      ],
+      "popupAxeViolations": 0,
+      "setupViewports": [
+        {
+          "width": 375,
+          "height": 812,
+          "violations": [],
+          "screenshot": "translation-setup-375.png"
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "violations": [],
+          "screenshot": "translation-setup-768.png"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "violations": [],
+          "screenshot": "translation-setup-1440.png"
+        }
+      ],
+      "visualRegression": "INCONCLUSIVE: no approved baseline",
+      "manualScreenReader": "not run"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "translation-success.png",
+    "translation-french.png",
+    "translation-loading.png",
+    "translation-375.png",
+    "translation-768.png",
+    "translation-1440.png",
+    "translation-popup-ready.png",
+    "translation-setup-375.png",
+    "translation-setup-768.png",
+    "translation-setup-1440.png"
+  ],
+  "ok": true,
+  "note": "Real packaged OCR and NLLB q8/WebGPU inference. Existing .test-profile-current model cache is preserved. No remote inference API or model-download stub is used.",
+  "extensionVersion": "0.8.3",
+  "fixturePerformance": {
+    "lcpMs": 72,
+    "cumulativeLayoutShift": 0.007401505723918964,
+    "maxEventTimingMs": 320,
+    "note": "Local synthetic fixture measurements. Event Timing is not field INP; null means no qualifying event was recorded."
+  }
+}

@@ -33,7 +33,9 @@ async function loadTranslator(baseUrl: string, progress: (event: Progress) => vo
     };
     translator = await pipeline('translation', MODEL.modelId, {
       revision: MODEL.revision, device: 'webgpu', dtype: MODEL.dtype as 'q4f16' | 'q8',
-      session_options: { enableCpuMemArena: false, enableMemPattern: false, graphOptimizationLevel: 'disabled' },
+      // Use ORT's standard graph rewrites/fusions. Keep the existing memory
+      // options and generation limits; speed must not come from truncated text.
+      session_options: { enableCpuMemArena: false, enableMemPattern: false, graphOptimizationLevel: 'all' },
     });
     loadMs = Math.round(performance.now() - loading);
   }

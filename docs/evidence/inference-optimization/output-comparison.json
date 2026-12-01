@@ -1,0 +1,226 @@
+{
+  "afterRun": "2026-12-01T15-30-01-792Z",
+  "comparisons": [
+    {
+      "caseId": "real-full-page",
+      "mode": "cold",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 86608,
+      "afterInferenceMs": 32184,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "real-full-page",
+      "mode": "warm",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 85353,
+      "afterInferenceMs": 30399,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "real-package",
+      "mode": "cold",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 17984,
+      "afterInferenceMs": 5917,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "real-package",
+      "mode": "warm",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 15672,
+      "afterInferenceMs": 5161,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "real-two-bubbles",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 34796,
+      "afterInferenceMs": 11270,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "real-two-bubbles",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 34853,
+      "afterInferenceMs": 10956,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "wrapped-parcel",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 20441,
+      "afterInferenceMs": 5936,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "wrapped-parcel",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 19169,
+      "afterInferenceMs": 5516,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "two-speakers",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 37753,
+      "afterInferenceMs": 10206,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "two-speakers",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 35129,
+      "afterInferenceMs": 9670,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "negation",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 16166,
+      "afterInferenceMs": 5286,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "negation",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 15307,
+      "afterInferenceMs": 4386,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "idiom",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 13610,
+      "afterInferenceMs": 4286,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "idiom",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 11206,
+      "afterInferenceMs": 3730,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "punctuation",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 19236,
+      "afterInferenceMs": 5780,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "punctuation",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 17513,
+      "afterInferenceMs": 5627,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "caption-and-dialogue",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 26568,
+      "afterInferenceMs": 9279,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "caption-and-dialogue",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 25064,
+      "afterInferenceMs": 8343,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "small-text",
+      "mode": "cold",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 17768,
+      "afterInferenceMs": 6232,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "small-text",
+      "mode": "warm",
+      "reference": "docs/evidence/full-page-ocr/corpus-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 16593,
+      "afterInferenceMs": 5274,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "indonesian-negation",
+      "mode": "cold",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 15802,
+      "afterInferenceMs": 6249,
+      "identicalInferenceCalls": true
+    },
+    {
+      "caseId": "indonesian-negation",
+      "mode": "warm",
+      "reference": "docs/evidence/cold-start-verification/after-report.json",
+      "identicalOcr": true,
+      "identicalTranslationsAndBoxes": true,
+      "beforeInferenceMs": 15336,
+      "afterInferenceMs": 5057,
+      "identicalInferenceCalls": true
+    }
+  ],
+  "nonidentical": []
+}
